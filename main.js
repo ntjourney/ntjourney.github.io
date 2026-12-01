@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     logo.textContent = '';
     const image = document.createElement('img');
     image.src = 'bdfc461b-6b9a-47f0-959f-d017115b48a2.jpeg';
-    image.alt = 'Next Round Logo';
+    image.alt = 'NextRound Logo';
     logo.appendChild(image);
   });
   document.querySelectorAll('.header-link[href="index.html"]').forEach((link) => link.textContent = '← Zur Startseite');
