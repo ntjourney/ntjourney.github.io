@@ -27,12 +27,14 @@ function becher() {
   const h = new Group(); h.add(g); return h;
 }
 
+const FERN = 1.1; // Ausgleich, weil weiter hinten alles kleiner wirkt
 function deko(gruppe) {
   const teile = [];
   // x, y, z, Groesse, Neigung (x, z), nur wenn neben dem N so viel Platz ist
-  [[.82, .74, -.30, .48, .62, -.42], [-.80, -.62, .16, .46, .60, .62], [2.35, -.62, .5, .95, .55, .5, 2.6], [-2.15, .60, -.5, .62, .7, .35, 2.4]].forEach((d, i) => {
-    const b = becher(); b.scale.setScalar(d[3]); gruppe.add(b);
-    teile.push({ o: b, x: d[0], y: d[1], z: d[2], rx: d[4], rz: d[5], hub: .035, art: 'becher', ph: i * 1.9, ab: d[6] || 0, gr: d[3] });
+  // Das N dreht sich um die eigene Achse: alles steht deshalb hinter seinem Drehkreis, nie darin
+  [[.78, .77, -1, .46, .62, -.42], [-1.04, -.64, -1, .46, .60, .62], [2.35, -.62, .5, .95, .55, .5, 2.6], [-2.15, .60, -.5, .62, .7, .35, 2.4]].forEach((d, i) => {
+    const b = becher(), f = d[2] === -1 ? FERN : 1; b.scale.setScalar(d[3] * f); gruppe.add(b);
+    teile.push({ o: b, x: d[0] * f, y: d[1] * f, z: d[2], rx: d[4], rz: d[5], hub: .035, art: 'becher', ph: i * 1.9, ab: d[6] || 0, gr: d[3] * f, f });
   });
   const stoff = (f) => new MeshPhysicalMaterial({ color: f, emissive: f, emissiveIntensity: .3, roughness: .7, envMapIntensity: .3, specularIntensity: .4 });
   const pink = stoff('#ff1fc0'), navy = stoff('#04305c'), weiss = stoff('#ffffff');
@@ -44,14 +46,14 @@ function deko(gruppe) {
     [-1.45, -.35, 0, weiss, 0], [-1.6, .85, -.2, navy, 0], [-1.5, .25, .2, pink, 1], [-2.6, -.1, -.3, pink, 0], [-2.2, -.7, .2, navy, 0], [-3.0, .8, -.1, pink, 1], [-3.1, -.6, -.4, weiss, 0]
   ].forEach((d, i) => {
     const m = new Mesh(d[4] ? punkt : blatt, d[3]); gruppe.add(m);
-    teile.push({ o: m, x: d[0], y: d[1], z: d[2], rx: d[4] ? 1.2 : .3, rz: i * 1.3, hub: .05, art: 'konfetti', ph: i * 2.4, ab: 0, gr: 1 });
+    const nah = Math.abs(d[0]) < 1.2, f = nah ? FERN : 1;
+    teile.push({ o: m, x: d[0] * f, y: d[1] * f, z: nah ? -1.05 : d[2], rx: d[4] ? 1.2 : .3, rz: i * 1.3, hub: .05, art: 'konfetti', ph: i * 2.4, ab: 0, gr: f, f });
   });
   return (t, dt, rein, platz) => {
-    // breit = halbe Bildbreite in N-Einheiten: schmale Handys ruecken die Teile etwas ans N heran
     teile.forEach((k) => {
       k.o.visible = platz >= k.ab;
-      const s = k.ph, eng = platz < 1.35 && k.art === 'becher' ? .94 : 1, weg = 1 - (1 - rein) * .6;
-      k.o.position.set(k.x * eng * weg + Math.sin(t * .4 + s) * .015, k.y * weg + Math.sin(t * .8 + s) * k.hub, k.z);
+      const s = k.ph, grenze = (platz - .2) * k.f, x = k.art === 'becher' && !k.ab ? Math.max(-grenze, Math.min(grenze, k.x)) : k.x, weg = 1 - (1 - rein) * .6;
+      k.o.position.set(x * weg + Math.sin(t * .4 + s) * .015, k.y * weg + Math.sin(t * .8 + s) * k.hub, k.z);
       if (k.art === 'becher') k.o.rotation.set(k.rx + Math.sin(t * .5 + s) * .08, t * .12, k.rz + Math.sin(t * .6 + s) * .07);
       else k.o.rotation.set(k.rx + Math.sin(t * .7 + s) * .7, Math.sin(t * .45 + s * 2) * .8, k.rz + t * .12);
       k.o.scale.setScalar(k.gr * (.4 + .6 * rein));
@@ -59,4 +61,4 @@ function deko(gruppe) {
   };
 }
 
-window.NextRoundSzene = (leinwand, platz, modell, opt) => starte(leinwand, platz, modell, Object.assign({ wellen, deko }, opt));
+window.NextRoundSzene = (leinwand, platz, modell, opt) => starte(leinwand, platz, modell, Object.assign(opt || {}, { wellen, deko }));
