@@ -85,14 +85,17 @@
       padding: env(safe-area-inset-top) 22px max(10px, env(safe-area-inset-bottom));
     }
 
-    /* Platz fuer das 3D-N, mit dem Finger drehbar */
+    /* Luft: ein Teil ueber dem N, der Rest unter dem Feld */
+    .seite::before { content: ""; flex: 1 0 0; min-height: 24px; }
+
+    /* Platz fuer das 3D-N, so hoch wie das N selbst, mit dem Finger drehbar */
     .platz {
       position: relative;
-      flex: 1 1 auto;
+      flex: 1000 1 0;
       width: 100%;
-      max-width: 620px;
-      min-height: 210px;
-      margin-top: 3vh;
+      max-width: 540px;
+      min-height: 190px;
+      max-height: min(69vw, 410px, 46vh);
       cursor: grab;
       touch-action: pan-y;
       user-select: none;
@@ -112,19 +115,27 @@
     }
 
     .unten {
+      position: relative;
+      flex: 2.6 0 auto;
       width: 100%;
       max-width: 400px;
-      padding-bottom: 4vh;
+      padding-bottom: 18px;
     }
 
-    /* Startansicht: Feld sitzt hoeher, unten bleibt Luft */
-    #formular { padding-bottom: 13vh; }
-
     h1 {
-      margin-bottom: 22px;
+      margin: -8px 0 8px;
       font: italic 900 clamp(44px, 13vw, 56px)/1 "NextRecap", -apple-system, system-ui, sans-serif;
       letter-spacing: -.01em;
       text-align: center;
+    }
+
+    .spruch {
+      margin-bottom: 20px;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.25;
+      text-align: center;
+      white-space: pre-line;
     }
 
     .zeile {
@@ -175,14 +186,16 @@
     .laedt .pfeil .dreher { display: block; animation: rund .8s linear infinite; }
     @keyframes rund { to { transform: rotate(1turn); } }
 
-    .hinweis, .fehler {
+    .fehler {
       margin-top: 14px;
-      font-size: 13px;
+      font-size: 15px;
+      font-weight: 600;
       text-align: center;
       text-wrap: balance;
     }
 
-    .fehler { font-size: 15px; font-weight: 600; }
+    /* Einwilligung: klein ganz unten, direkt ueber den Links */
+    .hinweis { font-size: 12px; text-align: center; }
 
     .falle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
@@ -244,10 +257,10 @@
 
     /* Querformat am Handy */
     @media (max-height: 520px) and (orientation: landscape) {
-      .platz { min-height: 150px; margin-top: 8px; }
-      .unten { padding-bottom: 8px; }
-      #formular { padding-bottom: 0; }
-      h1 { margin-bottom: 12px; font-size: 34px; }
+      .platz { min-height: 130px; max-height: 40vh; }
+      .unten { padding-bottom: 6px; }
+      h1 { margin-bottom: 2px; font-size: 32px; }
+      .spruch { margin-bottom: 10px; font-size: 16px; white-space: normal; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -265,6 +278,8 @@
     <main class="unten">
       <form id="formular" novalidate>
         <h1><span translate="no">NextRecap</span><span class="unsichtbar" data-t="titel">: Euer Urlaub als Recap – aus der POV eurer Freunde.</span></h1>
+        <p class="spruch" data-t="spruch">Du warst dabei.
+Aber hast du alles gesehen?</p>
         <div class="zeile">
           <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="send" maxlength="254" placeholder="E-Mail-Adresse eingeben" aria-label="E-Mail-Adresse eingeben" aria-describedby="fehler hinweis" required>
           <button class="pfeil" id="absenden" type="submit" aria-label="Auf die Warteliste">
@@ -274,7 +289,6 @@
         </div>
         <div class="falle" aria-hidden="true"><label>Website <input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <p class="fehler" id="fehler" role="alert" hidden></p>
-        <p class="hinweis" id="hinweis"><span data-t="hinweis">Mit Klick erlaubst du Mails zu NextRecap.</span> <a data-t="datenschutz" data-href="datenschutzAbschnitt" href="/datenschutz.html#nextrecap">Datenschutz</a></p>
       </form>
 
       <div class="fertig" id="fertig" hidden>
@@ -293,13 +307,14 @@
       </div>
     </main>
 
+    <p class="hinweis" id="hinweis" data-t="hinweis">Mit dem Eintragen erlaubst du uns Mails zu NextRecap.</p>
     <footer>
       <div role="group" aria-label="Sprache / Language">
         <button type="button" data-sprache="de" lang="de" aria-pressed="true">DE</button><span aria-hidden="true">/</span><button type="button" data-sprache="en" lang="en" aria-pressed="false">EN</button>
       </div>
       <nav aria-label="Legal">
         <a data-href="legal" href="/legal.html">Legal Information</a>
-        <a data-t="datenschutz" data-href="datenschutz" href="/datenschutz.html">Datenschutz</a>
+        <a data-t="datenschutz" data-href="datenschutz" href="/datenschutz.html#nextrecap">Datenschutz</a>
       </nav>
     </footer>
   </div>
@@ -314,7 +329,8 @@
           seite: 'NextRecap – Euer Urlaub als Recap',
           titel: ': Euer Urlaub als Recap – aus der POV eurer Freunde.',
           platzhalter: 'E-Mail-Adresse eingeben', senden: 'Auf die Warteliste',
-          hinweis: 'Mit Klick erlaubst du Mails zu NextRecap.', datenschutz: 'Datenschutz',
+          spruch: 'Du warst dabei.\nAber hast du alles gesehen?',
+          hinweis: 'Mit dem Eintragen erlaubst du uns Mails zu NextRecap.', datenschutz: 'Datenschutz',
           mailTitel: 'Fast geschafft.', mailInfo: 'Tipp noch auf den Link in der Mail, die wir dir gerade schicken.',
           dabeiTitel: 'Du bist dabei.', dabeiInfo: 'Wir melden uns, sobald NextRecap startet.',
           frage: 'Was steht bei euch an?',
@@ -328,6 +344,7 @@
           seite: 'NextRecap – Your trip as a recap',
           titel: ': Your trip as a recap — from your friends\' POV.',
           platzhalter: 'Enter your email', senden: 'Join the waitlist',
+          spruch: 'You were there.\nBut did you see it all?',
           hinweis: 'By joining you agree to NextRecap emails.', datenschutz: 'Privacy',
           mailTitel: 'Almost there.', mailInfo: 'Now tap the link in the email we\'re sending you.',
           dabeiTitel: 'You\'re in.', dabeiInfo: 'We\'ll let you know when NextRecap launches.',
@@ -341,8 +358,8 @@
       };
 
       var LINKS = {
-        de: { legal: '/legal.html', datenschutz: '/datenschutz.html', datenschutzAbschnitt: '/datenschutz.html#nextrecap' },
-        en: { legal: '/en/legal.html', datenschutz: '/en/privacy-policy.html', datenschutzAbschnitt: '/en/privacy-policy.html#nextrecap' }
+        de: { legal: '/legal.html', datenschutz: '/datenschutz.html#nextrecap' },
+        en: { legal: '/en/legal.html', datenschutz: '/en/privacy-policy.html#nextrecap' }
       };
 
       var $ = function (id) { return document.getElementById(id); };
@@ -400,7 +417,6 @@
         fehlerArt = art;
         $('fehler').hidden = !art;
         $('fehler').textContent = art ? TEXTE[sprache][art] : '';
-        $('hinweis').hidden = !!art;
         if (art === 'fehlerEmail') $('email').setAttribute('aria-invalid', 'true');
         else $('email').removeAttribute('aria-invalid');
       }
@@ -444,7 +460,7 @@
         zustand = art;
         setzeSprache(sprache);
         $('frage').hidden = !mitFrage;
-        $('formular').hidden = true;
+        $('formular').hidden = $('hinweis').hidden = true;
         $('fertig').hidden = false;
         $('fertig-titel').focus({ preventScroll: true });
         if (szene) szene.drehe();
