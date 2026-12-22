@@ -173,14 +173,16 @@
 
     .fertig { text-align: center; }
     .fertig h2 { font-size: 30px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; outline: 0; }
+    .fertig .info { margin-top: 6px; font-size: 17px; text-wrap: balance; }
     .fertig fieldset { border: 0; min-width: 0; }
-    .fertig legend { width: 100%; padding: 6px 0 0; font-size: 18px; }
+    .fertig fieldset[hidden] + .kopieren { margin-top: 22px; }
+    .fertig legend { width: 100%; padding: 14px 0 0; font-size: 17px; font-weight: 600; }
 
     .wahl {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin: 16px 0 8px;
+      margin: 12px 0 8px;
     }
 
     .wahl button, .kopieren {
@@ -260,8 +262,9 @@
       </form>
 
       <div class="fertig" id="fertig" hidden>
-        <h2 id="fertig-titel" tabindex="-1" data-t="fertigTitel">Du bist dabei.</h2>
-        <fieldset>
+        <h2 id="fertig-titel" tabindex="-1"></h2>
+        <p class="info" id="info"></p>
+        <fieldset id="frage">
           <legend data-t="frage">Was steht bei euch an?</legend>
           <div class="wahl">
             <button type="button" data-anlass="jungs_maedelsurlaub" data-t="a1" aria-pressed="false">Jungs-/Mädelsurlaub</button>
@@ -296,22 +299,28 @@
           titel: 'NextRecap: Euer Urlaub als Recap – aus der POV eurer Freunde.',
           platzhalter: 'E-Mail-Adresse eingeben', senden: 'Auf die Warteliste',
           hinweis: 'Mit Klick erlaubst du Mails zu NextRecap.', datenschutz: 'Datenschutz',
-          fertigTitel: 'Du bist dabei.', frage: 'Was steht bei euch an?',
+          mailTitel: 'Fast geschafft.', mailInfo: 'Tipp noch auf den Link in der Mail, die wir dir gerade schicken.',
+          dabeiTitel: 'Du bist dabei.', dabeiInfo: 'Wir melden uns, sobald NextRecap startet.',
+          frage: 'Was steht bei euch an?',
           a1: 'Jungs-/Mädelsurlaub', a2: 'Festival', a3: 'Kurztrip', a4: 'Party',
           kopieren: 'Link für die Gruppe kopieren', kopiert: 'Link kopiert',
           fehlerEmail: 'Bitte prüf deine E-Mail-Adresse.',
-          fehlerNetz: 'Hat nicht geklappt. Versuch es noch mal.'
+          fehlerNetz: 'Hat nicht geklappt. Versuch es noch mal.',
+          fehlerLink: 'Der Link gilt nicht mehr. Trag dich einfach noch mal ein.'
         },
         en: {
           seite: 'NextRecap – Your trip as a recap',
           titel: 'NextRecap: Your trip as a recap — from your friends\' POV.',
           platzhalter: 'Enter your email', senden: 'Join the waitlist',
           hinweis: 'By joining you agree to NextRecap emails.', datenschutz: 'Privacy',
-          fertigTitel: 'You\'re in.', frage: 'What\'s coming up?',
+          mailTitel: 'Almost there.', mailInfo: 'Now tap the link in the email we\'re sending you.',
+          dabeiTitel: 'You\'re in.', dabeiInfo: 'We\'ll let you know when NextRecap launches.',
+          frage: 'What\'s coming up?',
           a1: 'Boys\'/girls\' trip', a2: 'Festival', a3: 'Short trip', a4: 'Party',
           kopieren: 'Copy link for your group', kopiert: 'Link copied',
           fehlerEmail: 'Please check your email address.',
-          fehlerNetz: 'That didn\'t work. Please try again.'
+          fehlerNetz: 'That didn\'t work. Please try again.',
+          fehlerLink: 'This link no longer works. Just sign up again.'
         }
       };
 
@@ -323,7 +332,7 @@
       var $ = function (id) { return document.getElementById(id); };
       var alle = function (wahl) { return Array.prototype.slice.call(document.querySelectorAll(wahl)); };
       var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var sprache = 'de', fehlerArt = '', laeuft = false, eingetragen = '', szene = null;
+      var sprache = 'de', fehlerArt = '', laeuft = false, eingetragen = '', zustand = '', szene = null;
 
       /* ---------- Hintergrund und 3D-N ---------- */
       function ersatzbild() {
@@ -356,6 +365,7 @@
         $('email').setAttribute('aria-label', t.platzhalter);
         $('absenden').setAttribute('aria-label', t.senden);
         if (fehlerArt) $('fehler').textContent = t[fehlerArt];
+        if (zustand) { $('fertig-titel').textContent = t[zustand + 'Titel']; $('info').textContent = t[zustand + 'Info']; }
       }
       // ?lang=en im Link, sonst Sprache des Geräts
       var wunsch = /[?&]lang=(de|en)\b/.exec(location.search);
@@ -406,15 +416,38 @@
           if (!d || !d.ok) { zeigeFehler(d && d.grund === 'email' ? 'fehlerEmail' : 'fehlerNetz'); return; }
           eingetragen = email;
           $('email').blur();
-          $('formular').hidden = true;
-          $('fertig').hidden = false;
-          $('fertig-titel').focus({ preventScroll: true });
-          if (szene) szene.drehe();
+          zeigeFertig(d.mail ? 'mail' : 'dabei', true);
         }).catch(function () { zeigeFehler('fehlerNetz'); }).then(function () {
           laeuft = false;
           $('formular').classList.remove('laedt');
         });
       });
+
+      // 'mail' = Bestätigungsmail ist unterwegs, 'dabei' = bestätigt
+      function zeigeFertig(art, mitFrage) {
+        zustand = art;
+        setzeSprache(sprache);
+        $('frage').hidden = !mitFrage;
+        $('formular').hidden = true;
+        $('fertig').hidden = false;
+        $('fertig-titel').focus({ preventScroll: true });
+        if (szene) szene.drehe();
+      }
+
+      // Aus der Bestätigungsmail: /nextrecap/?ok=<Schlüssel>
+      var schluessel = /[?&]ok=([0-9a-f-]{36})\b/.exec(location.search);
+      if (schluessel) {
+        $('formular').classList.add('laedt');
+        laeuft = true;
+        sende({ bestaetigen: schluessel[1] }).then(function (d) {
+          if (d && d.ok) zeigeFertig('dabei', false);
+          else zeigeFehler(d && d.grund === 'link' ? 'fehlerLink' : 'fehlerNetz');
+          if (d && (d.ok || d.grund === 'link')) { try { history.replaceState(null, '', '?lang=' + sprache); } catch (e) { /* egal */ } }
+        }).catch(function () { zeigeFehler('fehlerNetz'); }).then(function () {
+          laeuft = false;
+          $('formular').classList.remove('laedt');
+        });
+      }
 
       // Freiwillige Frage danach: wird zum Eintrag ergänzt
       var anlaesse = alle('[data-anlass]');
