@@ -123,19 +123,10 @@
     }
 
     h1 {
-      margin: -8px 0 8px;
+      margin: -8px 0 20px;
       font: italic 900 clamp(44px, 13vw, 56px)/1 "NextRecap", -apple-system, system-ui, sans-serif;
       letter-spacing: -.01em;
       text-align: center;
-    }
-
-    .spruch {
-      margin-bottom: 20px;
-      font-size: 18px;
-      font-weight: 600;
-      line-height: 1.25;
-      text-align: center;
-      white-space: pre-line;
     }
 
     .zeile {
@@ -259,8 +250,7 @@
     @media (max-height: 520px) and (orientation: landscape) {
       .platz { min-height: 130px; max-height: 40vh; }
       .unten { padding-bottom: 6px; }
-      h1 { margin-bottom: 2px; font-size: 32px; }
-      .spruch { margin-bottom: 10px; font-size: 16px; white-space: normal; }
+      h1 { margin-bottom: 10px; font-size: 32px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -278,8 +268,6 @@
     <main class="unten">
       <form id="formular" novalidate>
         <h1><span translate="no">NextRecap</span><span class="unsichtbar" data-t="titel">: Euer Urlaub als Recap – aus der POV eurer Freunde.</span></h1>
-        <p class="spruch" data-t="spruch">Du warst dabei.
-Aber hast du alles gesehen?</p>
         <div class="zeile">
           <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="send" maxlength="254" placeholder="E-Mail-Adresse eingeben" aria-label="E-Mail-Adresse eingeben" aria-describedby="fehler hinweis" required>
           <button class="pfeil" id="absenden" type="submit" aria-label="Auf die Warteliste">
@@ -329,7 +317,6 @@ Aber hast du alles gesehen?</p>
           seite: 'NextRecap – Euer Urlaub als Recap',
           titel: ': Euer Urlaub als Recap – aus der POV eurer Freunde.',
           platzhalter: 'E-Mail-Adresse eingeben', senden: 'Auf die Warteliste',
-          spruch: 'Du warst dabei.\nAber hast du alles gesehen?',
           hinweis: 'Mit dem Eintragen erlaubst du uns Mails zu NextRecap.', datenschutz: 'Datenschutz',
           mailTitel: 'Fast geschafft.', mailInfo: 'Tipp noch auf den Link in der Mail, die wir dir gerade schicken.',
           dabeiTitel: 'Du bist dabei.', dabeiInfo: 'Wir melden uns, sobald NextRecap startet.',
@@ -344,7 +331,6 @@ Aber hast du alles gesehen?</p>
           seite: 'NextRecap – Your trip as a recap',
           titel: ': Your trip as a recap — from your friends\' POV.',
           platzhalter: 'Enter your email', senden: 'Join the waitlist',
-          spruch: 'You were there.\nBut did you see it all?',
           hinweis: 'By joining you agree to NextRecap emails.', datenschutz: 'Privacy',
           mailTitel: 'Almost there.', mailInfo: 'Now tap the link in the email we\'re sending you.',
           dabeiTitel: 'You\'re in.', dabeiInfo: 'We\'ll let you know when NextRecap launches.',
