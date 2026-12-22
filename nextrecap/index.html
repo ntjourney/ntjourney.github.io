@@ -19,7 +19,12 @@
   <link rel="apple-touch-icon" href="/nextrecap/icon.png">
   <link rel="preload" href="/nextrecap/n.bin" as="fetch" crossorigin>
 
+  <link rel="preload" href="/nextrecap/name.woff2" as="font" type="font/woff2" crossorigin>
+
   <style>
+    /* Saira, nur die Buchstaben von „NextRecap“ */
+    @font-face { font-family: "NextRecap"; src: url("/nextrecap/name.woff2") format("woff2"); font-weight: 900; font-style: italic; font-display: block; }
+
     :root { --schwarz: #0d090b; }
 
     * { box-sizing: border-box; }
@@ -113,14 +118,12 @@
     }
 
     /* Startansicht: Feld sitzt hoeher, unten bleibt Luft */
-    #formular { padding-bottom: 9vh; }
+    #formular { padding-bottom: 13vh; }
 
     h1 {
       margin-bottom: 22px;
-      font-size: clamp(38px, 11.4vw, 50px);
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -.04em;
+      font: italic 900 clamp(44px, 13vw, 56px)/1 "NextRecap", -apple-system, system-ui, sans-serif;
+      letter-spacing: -.01em;
       text-align: center;
     }
 
@@ -244,7 +247,7 @@
       .platz { min-height: 150px; margin-top: 8px; }
       .unten { padding-bottom: 8px; }
       #formular { padding-bottom: 0; }
-      h1 { margin-bottom: 12px; font-size: 30px; }
+      h1 { margin-bottom: 12px; font-size: 34px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
