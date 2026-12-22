@@ -76,6 +76,23 @@
 
     .an #szene { opacity: 1; }
 
+    /* Handy: Safari faerbt Statusleiste und Werkzeugleiste nach den festen Streifen
+       am Rand. Der Verlauf laeuft weich in genau diese Farben aus. */
+    .rand, .blende { display: none; }
+    @media (pointer: coarse) {
+      .rand, .blende { display: block; position: fixed; left: 0; width: 100%; pointer-events: none; }
+      .rand { z-index: 1; height: 5px; }
+      .blende { z-index: -1; height: 120px; }
+      .rand.oben, .blende.oben { top: 0; }
+      .rand.unten-rand, .blende.unten-rand { bottom: 0; }
+      .rand.oben { background-color: #ec795a; }
+      .rand.unten-rand { background-color: #b32c6b; }
+      .blende.oben { background: linear-gradient(#ec795a, rgba(236, 121, 90, 0)); }
+      .blende.unten-rand { background: linear-gradient(rgba(179, 44, 107, 0), #b32c6b); }
+    }
+
+    .unter { width: 100%; text-align: center; margin: -16px 0 18px; font-size: 22px; font-weight: 600; letter-spacing: .01em; }
+
     .seite {
       display: flex;
       min-height: 100vh;
@@ -261,6 +278,8 @@
 
 <body>
   <canvas id="szene" aria-hidden="true"></canvas>
+  <div class="blende oben" aria-hidden="true"></div><div class="blende unten-rand" aria-hidden="true"></div>
+  <div class="rand oben" aria-hidden="true"></div><div class="rand unten-rand" aria-hidden="true"></div>
 
   <div class="seite">
     <div class="platz" id="platz" aria-hidden="true"></div>
@@ -268,6 +287,7 @@
     <main class="unten">
       <form id="formular" novalidate>
         <h1><span translate="no">NextRecap</span><span class="unsichtbar" data-t="titel">: Euer Urlaub als Recap – aus der POV eurer Freunde.</span></h1>
+        <p class="unter" data-t="unter">Warteliste</p>
         <div class="zeile">
           <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="send" maxlength="254" placeholder="E-Mail-Adresse eingeben" aria-label="E-Mail-Adresse eingeben" aria-describedby="fehler hinweis" required>
           <button class="pfeil" id="absenden" type="submit" aria-label="Auf die Warteliste">
@@ -317,7 +337,7 @@
           seite: 'NextRecap – Euer Urlaub als Recap',
           titel: ': Euer Urlaub als Recap – aus der POV eurer Freunde.',
           platzhalter: 'E-Mail-Adresse eingeben', senden: 'Auf die Warteliste',
-          hinweis: 'Mit dem Eintragen erlaubst du uns Mails zu NextRecap.', datenschutz: 'Datenschutz',
+          unter: 'Warteliste', hinweis: 'Mit dem Eintragen erlaubst du uns Mails zu NextRecap.', datenschutz: 'Datenschutz',
           mailTitel: 'Fast geschafft.', mailInfo: 'Tipp noch auf den Link in der Mail, die wir dir gerade schicken.',
           dabeiTitel: 'Du bist dabei.', dabeiInfo: 'Wir melden uns, sobald NextRecap startet.',
           frage: 'Was steht bei euch an?',
@@ -331,7 +351,7 @@
           seite: 'NextRecap – Your trip as a recap',
           titel: ': Your trip as a recap — from your friends\' POV.',
           platzhalter: 'Enter your email', senden: 'Join the waitlist',
-          hinweis: 'By joining you agree to NextRecap emails.', datenschutz: 'Privacy',
+          unter: 'Waitlist', hinweis: 'By joining you agree to NextRecap emails.', datenschutz: 'Privacy',
           mailTitel: 'Almost there.', mailInfo: 'Now tap the link in the email we\'re sending you.',
           dabeiTitel: 'You\'re in.', dabeiInfo: 'We\'ll let you know when NextRecap launches.',
           frage: 'What\'s coming up?',
