@@ -1,5 +1,5 @@
 // NextRecap: was ums N herumfliegt (Polaroids, Digicam, Flugzeug, Sonnenbrille)
-import { Group, Mesh, Shape, ExtrudeGeometry, PlaneGeometry, CylinderGeometry, LatheGeometry, TorusGeometry, SphereGeometry, CanvasTexture, SRGBColorSpace, MeshPhysicalMaterial, MeshBasicMaterial, Vector2, Sprite, SpriteMaterial, AdditiveBlending, CatmullRomCurve3, TubeGeometry, Vector3 } from 'three';
+import { Group, Mesh, Shape, ExtrudeGeometry, PlaneGeometry, CylinderGeometry, LatheGeometry, TorusGeometry, SphereGeometry, CanvasTexture, SRGBColorSpace, MeshPhysicalMaterial, MeshBasicMaterial, Vector2, CatmullRomCurve3, TubeGeometry, Vector3 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 const stoff = (color, mehr) => new MeshPhysicalMaterial(Object.assign({ color, roughness: .4, envMapIntensity: .6 }, mehr));
@@ -65,9 +65,6 @@ function digicam() {
   teil(g, new PlaneGeometry(.58, .4), new MeshBasicMaterial({ map: bild('berge'), toneMapped: false }), .14, 0, -.146, 0, Math.PI);
   // Schlaufe
   teil(g, new TubeGeometry(new CatmullRomCurve3([new Vector3(-.56, .2, 0), new Vector3(-.72, .12, .06), new Vector3(-.80, -.25, .1), new Vector3(-.70, -.52, .02), new Vector3(-.62, -.25, -.06), new Vector3(-.56, .16, -.02)]), 50, .017, 8), stoff('#ff2f86', { roughness: .6 }));
-  const kk = document.createElement('canvas'); kk.width = kk.height = 64; const x = kk.getContext('2d'), v = x.createRadialGradient(32, 32, 0, 32, 32, 32); v.addColorStop(0, 'rgba(255,255,255,1)'); v.addColorStop(.3, 'rgba(255,246,225,.45)'); v.addColorStop(1, 'rgba(255,240,220,0)'); x.fillStyle = v; x.fillRect(0, 0, 64, 64);
-  const schein = new Sprite(new SpriteMaterial({ map: new CanvasTexture(kk), blending: AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 })); schein.position.set(.41, .235, .2); schein.scale.setScalar(1.5); g.add(schein);
-  g.userData.blitz = (w) => { blitz.emissiveIntensity = .35 + w * 4; schein.material.opacity = w * .9; schein.visible = w > .01; };
   return g;
 }
 
@@ -106,11 +103,11 @@ export function deko(gruppe) {
   const setze = (o, x, y, z, gr, rx, ry, rz, ab) => { const f = z === -1 ? FERN : 1; gruppe.add(o); teile.push({ o, x: x * f, y: y * f, z, gr: gr * f, rx, ry, rz, ab: ab || 0, f, ph: teile.length * 1.9 }); return o; };
   // hinter dem Drehkreis des N, damit nichts hineinragt
   setze(polaroid('strand'), .84, .76, -1, .50, -.1, -.3, -.24);
-  const kamera = setze(digicam(), -1.0, -.58, -1, .44, .12, .45, .16);
+  setze(digicam(), -1.0, -.58, -1, .44, .12, .45, .16);
   setze(polaroid('festival'), -2.1, .42, -.3, .78, -.05, .35, .2, 2.3);
   setze(brille(), 2.05, .62, -.3, .72, .25, -.45, -.18, 2.3);
   setze(polaroid('berge'), 2.45, -.62, .2, .84, -.05, -.35, .14, 2.6);
-  const jet = flugzeug(); jet.scale.setScalar(.36); jet.rotation.order = 'YXZ'; gruppe.add(jet);
+  const jet = flugzeug();  jet.rotation.order = 'YXZ'; gruppe.add(jet);
   const weg = (a, R, z) => { const s = Math.sin(a); z.set(Math.cos(a) * R, .34 - .42 * s, s * (s > 0 ? 1.55 : 2.2)); return z; };
   const hier = new Vector3(), dann = new Vector3();
   return (t, dt, rein, platz) => {
@@ -118,15 +115,13 @@ export function deko(gruppe) {
       k.o.visible = platz >= k.ab;
       const g = (platz - .22) * k.f, x = k.ab ? k.x : Math.max(-g, Math.min(g, k.x)), w = 1 - (1 - rein) * .6;
       k.o.position.set(x * w + Math.sin(t * .4 + k.ph) * .015, k.y * w + Math.sin(t * .8 + k.ph) * .035, k.z);
-      k.o.rotation.set(k.rx + Math.sin(t * .55 + k.ph) * .1, k.ry + Math.sin(t * .42 + k.ph) * .32, k.rz + Math.sin(t * .6 + k.ph) * .07);
+      k.o.rotation.set(k.rx + Math.sin(t * .55 + k.ph) * .07, k.ry + Math.sin(t * .3 + k.ph) * .22, k.rz + Math.sin(t * .6 + k.ph) * .07);
       k.o.scale.setScalar(k.gr * (.4 + .6 * rein));
     });
-    // ab und zu ein kurzer Blitz
-    const b = (t + 3) % 7.5; kamera.userData.blitz(b < .5 ? Math.exp(-b * 9) * Math.min(1, b * 40) : 0);
-    // das Flugzeug kreist ums N, hinten hoeher, vorne tiefer
-    const a = 2.6 - t * .42, R = Math.min(2.7, Math.max(1.5, platz * 1.2));
+    // das Flugzeug zieht langsam seine Runde ums N (knapp eine Minute), hinten hoeher, vorne tiefer
+    const a = 2.6 - t * .12, R = Math.min(2.7, Math.max(1.5, platz * 1.2));
     weg(a, R, hier); weg(a - .02, R, dann); dann.sub(hier);
     jet.position.copy(hier); jet.rotation.set(-Math.atan2(dann.y, Math.hypot(dann.x, dann.z)), Math.atan2(dann.x, dann.z), -.42);
-    jet.scale.setScalar(.36 * rein);
+    jet.scale.setScalar(.27 * rein);
   };
 }

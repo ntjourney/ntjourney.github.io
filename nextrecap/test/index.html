@@ -399,7 +399,7 @@
         } catch (e) { ersatzbild(); }
       }
       var skript = document.createElement('script');
-      skript.src = '/nextrecap/test/szene.js'; skript.async = true;
+      skript.src = '/nextrecap/test/szene.js?v=2'; skript.async = true;
       skript.onload = szeneStarten; skript.onerror = ersatzbild;
       document.head.appendChild(skript);
 
