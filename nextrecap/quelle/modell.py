@@ -1,7 +1,7 @@
 import bpy,numpy as np,math,struct,bmesh
 bpy.ops.wm.read_factory_settings(use_empty=True)
 d=np.load('pfad.npz')
-T=.15          # halbe Tiefe
+T=.185          # halbe Tiefe
 def kurve(name,ringe,halb,fase,stufen):
     c=bpy.data.curves.new(name,'CURVE');c.dimensions='2D';c.fill_mode='BOTH'
     c.extrude=halb-fase;c.bevel_depth=fase;c.bevel_resolution=stufen;c.offset=-fase
@@ -15,18 +15,28 @@ def kurve(name,ringe,halb,fase,stufen):
     b=bmesh.new();b.from_mesh(o.data);bmesh.ops.remove_doubles(b,verts=b.verts,dist=1e-5)
     bmesh.ops.triangulate(b,faces=b.faces);bmesh.ops.recalc_face_normals(b,faces=b.faces);b.to_mesh(o.data);b.free()
     o.select_set(False);return o
-rahmen=kurve('Rahmen',[d['aussen'],d['innen']],T,.005,2)
-from shapely.geometry import Polygon
-soll=Polygon(d['innen']).buffer(.0015).buffer(-.004).buffer(.004).buffer(.006).buffer(-.006)
-for tol in (.0001,.0002,.0003,.0005,.0008):       # Blender-Fuellung pruefen: Deckflaeche muss vollstaendig sein
-    flaeche=np.array(soll.simplify(tol).exterior.coords)[:-1]
-    inlay=kurve('Flaeche',[flaeche],T-.016,.013,3)
-    ist=sum(p.area for p in inlay.data.polygons if p.normal.z>.999);ziel=soll.buffer(-.013).area
-    print('Deckflaeche',tol,round(ist/ziel,4))
-    if abs(ist/ziel-1)<.01:break
-    bpy.data.objects.remove(inlay)
-else:raise SystemExit('Fuellung kaputt')
-ist=sum(p.area for p in rahmen.data.polygons if p.normal.z>.999);print('Rahmen',ist/(Polygon(d['aussen']).buffer(-.005).area-Polygon(d['innen']).buffer(.005).area))
+from shapely.geometry import Polygon,Point
+AUS,INN=Polygon(d['aussen']),Polygon(d['innen'])
+def ring(p,tol=.00012):return np.array(p.simplify(tol).exterior.coords)[:-1]
+def deckel(o):return sum(p.area for p in o.data.polygons if p.normal.z>.999)
+def pruefe(name,o,soll):
+    q=deckel(o)/soll;print('Deckflaeche',name,round(q,4))
+    if abs(q-1)>.01:raise SystemExit('Fuellung kaputt: '+name)
+FA,FI=.009,.004                # Fase aussen (dunkle Lippe wie im Logo) / innen
+FUGE=.022                      # gleichmaessige schwarze Fuge rund um die Platte
+# 1 Koerper: weisser Rand vorne, aussen Metall
+rahmen=kurve('Rahmen',[ring(AUS),ring(INN)],T,FI,2)
+pruefe('Rahmen',rahmen,AUS.buffer(-FI).area-INN.buffer(FI).area)
+# 2 Boden der Fuge, tief und schwarz
+boden=kurve('Boden',[ring(INN.buffer(.003))],T-.04,.001,0)
+pruefe('Boden',boden,INN.buffer(.002).area)
+# 3 Platte: buendig mit dem Rand, scharfe kleine Fase
+# Gehrung statt Rundung: Kerben bleiben spitz wie im Logo
+ROH=Polygon(d['roh']).buffer(0)
+pl=ROH.buffer(-FUGE,join_style='mitre',mitre_limit=3.2).buffer(-.006,quad_segs=12).buffer(.006,quad_segs=12).buffer(.0125,quad_segs=8).buffer(-.0125,quad_segs=8).buffer(0)
+if pl.geom_type!='Polygon':pl=max(pl.geoms,key=lambda g:g.area)
+platte=kurve('Platte',[ring(pl)],T-.001,.0065,2)
+pruefe('Platte',platte,pl.buffer(-.0065).area)
 teile={}
 def ablage(o,wahl):
     m=o.data
@@ -39,7 +49,7 @@ def ablage(o,wahl):
     for i,p in enumerate(m.polygons):
         for q in p.vertices:
             nach[q].append(i)
-            if plan[i]:deck[q]=np.sign(pn[i,2])
+            if plan[i] and p.area>1e-9:deck[q]=np.sign(v[q,2])   # Seite ueber die Hoehe, nie ueber entartete Dreiecke
     n=np.zeros((len(m.loops),3))
     for i,p in enumerate(m.polygons):
         for li in p.loop_indices:
@@ -51,18 +61,25 @@ def ablage(o,wahl):
             if wa:x[2]=0
             n[li]=x/np.linalg.norm(x)
     for p in m.polygons:
+        if p.area<1e-10:continue
         z=abs(p.normal.z);k=wahl(p,z)
         a=teile.setdefault(k,[])
         for li in p.loop_indices:a.append((*v[m.loops[li].vertex_index],*n[li]))
 # Silberrand = Vorder-/Rueckseite samt Fase, dunkle Flanke = Seitenwand
-from shapely.geometry import Point
-grenze=Polygon(d['innen']).buffer(.012)
-# Aussenwand = tuerkises Metall, Innenwand der Vertiefung = schwarz wie die Front
-ablage(rahmen,lambda p,z:0 if z>.12 else (2 if grenze.contains(Point(p.center.x,p.center.y)) else 1))
-ablage(inlay,lambda p,z:2)
+grenze=INN.buffer(.012)
+innenwand=lambda p:grenze.contains(Point(p.center.x,p.center.y))
+# 0 Weiss, 1 Metall aussen, 2 Schwarz matt, 3 Platte, 4 Fase der Platte
+ablage(rahmen,lambda p,z:0 if z>.12 else (2 if innenwand(p) else 1))
+ablage(boden,lambda p,z:2)
+# Deckflaeche an der Hoehe erkennen, nicht an der Normalen
+pv=platte.data.vertices;hoch=max(v.co.z for v in pv)
+oben=lambda p:all(abs(abs(pv[q].co.z)-hoch)<2e-5 for q in p.vertices)
+fl=[p for p in platte.data.polygons if oben(p)]
+print('Platte: Flaechen',len(fl),'schief',sum(abs(p.normal.z)<.999 for p in fl),'entartet',sum(p.area<1e-9 for p in fl))
+ablage(platte,lambda p,z:3 if oben(p) else (4 if z>.05 else 2))
 aus=b''
 kopf=[]
-for k in (0,1,2):
+for k in range(5):
     a=np.array(teile[k]);q=np.c_[np.round(a[:,:3]*30000),np.round(a[:,3:]*127)].astype(np.int32)
     u,inv=np.unique(q,axis=0,return_inverse=True);assert len(u)<65536
     kopf+=[len(u),len(inv)]
@@ -70,5 +87,5 @@ for k in (0,1,2):
     aus+=np.c_[u[:,3:],np.zeros(len(u))].astype('i1').tobytes()
     aus+=inv.astype('<u2').tobytes();aus+=b'\0'*(-len(aus)%4)
     print(k,len(u),len(inv)//3)
-open('n.bin','wb').write(struct.pack('<6I',*kopf)+aus)
+open('n.bin','wb').write(struct.pack('<%dI'%(len(kopf)+1),5,*kopf)+aus)
 bpy.ops.wm.save_as_mainfile(filepath='/home/claude/bau/NextRecap_N.blend')

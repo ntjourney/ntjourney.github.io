@@ -24,13 +24,16 @@ innen=Polygon(P).buffer(0)
 def rund(p,konvex,konkav):
     p=p.buffer(-konvex,quad_segs=10).buffer(konvex,quad_segs=10)
     return p.buffer(konkav,quad_segs=10).buffer(-konkav,quad_segs=10) if konkav else p
-innen=rund(innen,7,3.4)
+from shapely.geometry import box
+spitze=box(0,0,170,230)                      # Fluegelspitze weicher runden als den Rest
+roh=rund(innen,9,0).difference(spitze).union(rund(innen,17,0).intersection(spitze)).buffer(.01).buffer(-.01)
+innen=rund(roh,1,2.8)
 aussen=rund(innen.buffer(40,quad_segs=16),10,7)
 print(innen.geom_type,aussen.geom_type,innen.bounds,aussen.bounds)
 x0,y0,x1,y1=aussen.bounds;m=np.array([(x0+x1)/2,(y0+y1)/2]);s=2/(x1-x0)
 def out(p):
     p=p.simplify(.07);a=np.array(p.exterior.coords)[:-1];a=(a-m)*s;a[:,1]*=-1;return a
-np.savez('pfad.npz',innen=out(innen),aussen=out(aussen),s=s);print(len(out(innen)),len(out(aussen)),s)
+np.savez('pfad.npz',roh=out(roh),innen=out(innen),aussen=out(aussen),s=s);print(len(out(innen)),len(out(aussen)),s)
 import cv2
 v=np.full((960,1260,3),255,np.uint8)
 cv2.fillPoly(v,[np.array(aussen.exterior.coords).round().astype(np.int32)],(190,190,190),cv2.LINE_AA)

@@ -53,12 +53,12 @@ void main(){
 }`;
 
 function geometrien(puffer) {
-  const kopf = new Uint32Array(puffer, 0, 6); let o = 24; const liste = [];
-  for (let i = 0; i < 3; i++) {
+  const teile = new Uint32Array(puffer, 0, 1)[0], kopf = new Uint32Array(puffer, 4, teile * 2), anfang = 4 + teile * 8; let o = anfang; const liste = [];
+  for (let i = 0; i < teile; i++) {
     const nv = kopf[i * 2], ni = kopf[i * 2 + 1];
-    const roh = new Int16Array(puffer, o, nv * 3); o += nv * 6; o += (4 - ((o - 24) % 4)) % 4;
+    const roh = new Int16Array(puffer, o, nv * 3); o += nv * 6; o += (4 - ((o - anfang) % 4)) % 4;
     const nor = new Int8Array(puffer, o, nv * 4); o += nv * 4;
-    const ind = new Uint16Array(puffer, o, ni); o += ni * 2; o += (4 - ((o - 24) % 4)) % 4;
+    const ind = new Uint16Array(puffer, o, ni); o += ni * 2; o += (4 - ((o - anfang) % 4)) % 4;
     const pos = new Float32Array(nv * 3); for (let j = 0; j < pos.length; j++) pos[j] = roh[j] / 30000;
     const n3 = new Float32Array(nv * 3);
     for (let j = 0; j < nv; j++) { const a = nor[j * 4], b = nor[j * 4 + 1], c = nor[j * 4 + 2], l = Math.hypot(a, b, c) || 1; n3[j * 3] = a / l; n3[j * 3 + 1] = b / l; n3[j * 3 + 2] = c / l; }
@@ -119,19 +119,21 @@ export function starte(leinwand, platz, modellUrl, opt = {}) {
   masse(); addEventListener('resize', () => { masse(); ort = null; if (ruhig) bild(0); });
 
   fetch(modellUrl).then((r) => { if (!r.ok) throw new Error('Modell'); return r.arrayBuffer(); }).then((b) => {
-    const [rand, flanke, front] = geometrien(b);
-    logo.add(new Mesh(rand, new MeshPhysicalMaterial({ color: '#ffffff', metalness: 0, roughness: .38, envMapIntensity: .75, clearcoat: .5, clearcoatRoughness: .2 })));
-    const metall = new MeshPhysicalMaterial({ color: '#0a86a0', metalness: 1, roughness: .26, envMapIntensity: .8 });
+    const [rand, flanke, tief, platte, fase] = geometrien(b);
+    logo.add(new Mesh(rand, new MeshPhysicalMaterial({ color: '#ffffff', emissive: '#ffffff', emissiveIntensity: .16, metalness: .12, roughness: .3, envMapIntensity: .9, clearcoat: .6, clearcoatRoughness: .12 })));
+    const metall = new MeshPhysicalMaterial({ color: '#07718a', metalness: 1, roughness: .26, envMapIntensity: .8 });
     // wie im Logo: vorne an der Kante hell, nach hinten ins Schwarze
     metall.onBeforeCompile = (s) => {
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vOrt;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvOrt=position;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vOrt;')
-        .replace('#include <color_fragment>', '#include <color_fragment>\nfloat q=abs(vOrt.z)/.15;diffuseColor.rgb*=mix(.10,1.,smoothstep(.0,.95,q))*mix(.55,1.1,smoothstep(-.7,.7,vOrt.y+vOrt.x*.3));')
+        .replace('#include <color_fragment>', '#include <color_fragment>\nfloat q=abs(vOrt.z)/.185;diffuseColor.rgb*=mix(.10,1.,smoothstep(.0,.95,q))*mix(.55,1.1,smoothstep(-.7,.7,vOrt.y+vOrt.x*.3));diffuseColor.rgb*=1.-.92*smoothstep(.925,.95,q);')
         // flacher Blickwinkel: sonst wuerde das Tuerkis grauweiss
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularF90=.06;');
     };
     logo.add(new Mesh(flanke, metall));
-    logo.add(new Mesh(front, new MeshPhysicalMaterial({ color: '#141112', metalness: 0, roughness: .48, envMapIntensity: .7, specularIntensity: .6, clearcoat: .12, clearcoatRoughness: .3 })));
+    logo.add(new Mesh(tief, new MeshBasicMaterial({ color: '#040304' })));
+    logo.add(new Mesh(platte, new MeshPhysicalMaterial({ color: '#1c1a1b', metalness: 0, roughness: .5, envMapIntensity: .8, specularIntensity: .6 })));
+    logo.add(new Mesh(fase, new MeshPhysicalMaterial({ color: '#6b5f5c', metalness: 1, roughness: .28, envMapIntensity: .9 })));
     da = 1; startZeit = zeit; naechste = zeit + 2.6; if (opt.bereit) opt.bereit(); if (ruhig || opt.foto) bild(0);
   }).catch(() => { if (opt.fehler) opt.fehler(); });
 
@@ -158,7 +160,7 @@ export function starte(leinwand, platz, modellUrl, opt = {}) {
     logo.position.set((mx - breite / 2) * proPx, -(my - hoehe / 2) * proPx + Math.sin(zeit * .9) * .018, 0);
     logo.scale.setScalar(b * proPx / 2 * (.82 + .18 * rein));
     const wink = opt.winkel != null ? opt.winkel : .46 + Math.sin(zeit * .55) * .15 + runde + dreh - (1 - rein) * 1.8;
-    logo.rotation.set(-.13 + Math.sin(zeit * .43) * .03, wink, 0);
+    logo.rotation.set(-.17 + Math.sin(zeit * .43) * .03, wink, 0);
     const pr = renderer.getPixelRatio();
     u.uSchatten.value.set((mx + b * .03) * pr, (hoehe - my - b * .13) * pr, b * .56 * pr, b * .36 * pr); u.uBreite.value = da * rein ? Math.max(.34, Math.abs(Math.cos(wink))) : .2;
     if (!da) u.uSchatten.value.set(-9999, -9999, 1, 1);
