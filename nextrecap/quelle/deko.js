@@ -51,12 +51,14 @@ export function deko(gruppe) {
   const kamera = digicam(), jet = flugzeug(); jet.rotation.order = 'YXZ'; gruppe.add(kamera, jet);
   return (t, dt, rein, platz) => {
     const rand = (platz - .3) * FERN, w = 1 - (1 - rein) * .6, g = .4 + .6 * rein;
-    kamera.position.set(Math.max(-rand, -1.08) * w, -.62 * w + Math.sin(t * .7) * .035, -1);
+    // Ist neben dem N mehr Platz (Tastatur offen, Computer), rueckt die Digicam hoeher und nach aussen, weg vom Schriftzug
+    const frei = Math.max(0, Math.min(1, (platz - 1.4) / .3));
+    kamera.position.set(Math.max(-rand, -1.08 - .34 * frei) * w, (-.62 + .34 * frei) * w + Math.sin(t * .7) * .035, -1);
     kamera.rotation.set(.12 + Math.sin(t * .5) * .07, .42 + Math.sin(t * .3) * .2, .16 + Math.sin(t * .45) * .06);
     kamera.scale.setScalar(.5 * g);
-    // steigt nach rechts oben und schwebt dabei fast auf der Stelle
-    jet.position.set(Math.min(rand, .88) * w + Math.sin(t * .28) * .05, .84 * w + Math.sin(t * .28 + .4) * .035 + Math.sin(t * .8) * .012, -1.15);
-    jet.rotation.set(-.30 + Math.sin(t * .4) * .04, 1.12 + Math.sin(t * .23) * .07, -.34 + Math.sin(t * .5) * .06);
+    // steigt nach rechts oben und gleitet dabei langsam vor und zurueck
+    jet.position.set(Math.min(rand, .88) * w + Math.sin(t * .42) * .13, .84 * w + Math.sin(t * .42 + .4) * .075 + Math.sin(t * .9) * .018, -1.15);
+    jet.rotation.set(-.30 + Math.cos(t * .42) * .07, 1.12 + Math.sin(t * .31) * .13, -.34 + Math.sin(t * .42 + 1.2) * .16);
     jet.scale.setScalar(.36 * g);
   };
 }
