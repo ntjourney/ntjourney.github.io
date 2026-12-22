@@ -112,13 +112,16 @@ export function starte(leinwand, platz, modellUrl, opt = {}) {
   const FAKTOR = 24 * Math.PI / 180;
 
   function masse() {
-    breite = leinwand.clientWidth; hoehe = leinwand.clientHeight;
+    // nur bei echter Groessenaenderung: jedes setSize leert das Bild und kostet Zeit (Tastatur auf dem Handy)
+    const nb = leinwand.clientWidth, nh = leinwand.clientHeight; if (nb === breite && nh === hoehe) return;
+    if (nb !== breite) ort = null;
+    breite = nb; hoehe = nh;
     const pr = Math.min(window.devicePixelRatio || 1, opt.maxPr || 2);
     renderer.setPixelRatio(pr); renderer.setSize(breite, hoehe, false);
     u.uGroesse.value.set(breite * pr, hoehe * pr); u.uPx.value = .9 / (hoehe * pr);
     kam.aspect = breite / hoehe; kam.updateProjectionMatrix();
   }
-  masse(); addEventListener('resize', () => { masse(); ort = null; if (ruhig) bild(0); });
+  masse(); addEventListener('resize', () => { masse(); bild(0); });
 
   fetch(modellUrl).then((r) => { if (!r.ok) throw new Error('Modell'); return r.arrayBuffer(); }).then((b) => {
     const [rand, flanke, tief, platte, fase] = geometrien(b);
@@ -155,7 +158,7 @@ export function starte(leinwand, platz, modellUrl, opt = {}) {
     const r = platz.getBoundingClientRect(), c = leinwand.getBoundingClientRect();
     const zb = Math.min(r.width * .93, r.height * (opt.nurLogo ? 1 : 1.16), 500);
     // Wechselt der Platz (z. B. nach dem Eintragen), gleitet das N mit
-    const f = ort ? 1 - Math.exp(-dt * 6) : 1;
+    const f = ort ? 1 - Math.exp(-dt * 9) : 1;
     ort = ort || { x: 0, y: 0, b: 0 };
     ort.x += (r.left - c.left + r.width / 2 - ort.x) * f; ort.y += (r.top - c.top + r.height / 2 - ort.y) * f; ort.b += (zb - ort.b) * f;
     const b = ort.b;

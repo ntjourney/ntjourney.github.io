@@ -169,7 +169,7 @@
         var bild = new Image(); bild.src = '/nextrecap/n.webp'; bild.alt = ''; $('platz').appendChild(bild);
       }
       var skript = document.createElement('script');
-      skript.src = '/test/szene.js?v=2'; skript.async = true; skript.onerror = ersatzbild;
+      skript.src = '/test/szene.js?v=4'; skript.async = true; skript.onerror = ersatzbild;
       skript.onload = function () {
         try {
           window.NextRoundSzene($('szene'), $('platz'), '/nextrecap/n.bin', { ruhig: matchMedia('(prefers-reduced-motion: reduce)').matches, fehler: ersatzbild });

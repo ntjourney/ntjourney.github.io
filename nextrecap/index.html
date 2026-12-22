@@ -283,6 +283,9 @@
     body.tippt .unten { flex: 0 0 auto; padding-bottom: 8px; }
     body.tippt footer { display: none; }
     body.tippt .hinweis { display: none; }
+    .hinweis, footer { animation: da .3s ease both; }
+    @keyframes da { from { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .hinweis, footer { animation: none; } }
   </style>
 </head>
 
@@ -399,7 +402,7 @@
         } catch (e) { ersatzbild(); }
       }
       var skript = document.createElement('script');
-      skript.src = '/nextrecap/szene.js'; skript.async = true;
+      skript.src = '/nextrecap/szene.js?v=2'; skript.async = true;
       skript.onload = szeneStarten; skript.onerror = ersatzbild;
       document.head.appendChild(skript);
 
@@ -455,31 +458,54 @@
       /* ---------- Tastatur auf dem Handy: N und Name bleiben sichtbar ---------- */
       (function () {
         if (!window.matchMedia || !matchMedia('(pointer: coarse)').matches) return;
-        var feld = $('email'), sicht = window.visualViewport, hoch = 0;
-        function setze(h) { document.body.style.setProperty('--sicht', Math.round(h) + 'px'); }
-        function passe() {
-          if (!document.body.classList.contains('tippt')) return;
-          // Erst wenn die Tastatur wirklich da ist, die echte Hoehe nehmen
-          if (sicht && sicht.height < hoch - 120) setze(sicht.height);
-          window.scrollTo(0, 0);
+        var feld = $('email'), unten = document.querySelector('.unten'), sicht = window.visualViewport;
+        var hoch = 0, gemerkt = 0, stand = 0, uhr, start = null;
+        function offen() { return document.body.classList.contains('tippt'); }
+
+        // Layout in einem Schritt aendern, Formular aber weich an die neue Stelle gleiten lassen
+        function gleite(aendern) {
+          var vorher = unten.getBoundingClientRect().top;
+          aendern();
+          if (window.scrollY) window.scrollTo(0, 0);
+          if (ruhig || !unten.animate) return;
+          unten.getAnimations().forEach(function (a) { a.cancel(); });
+          var weg = vorher - unten.getBoundingClientRect().top;
+          if (Math.abs(weg) > 1) unten.animate([{ transform: 'translateY(' + weg + 'px)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.22, .8, .24, 1)' });
         }
-        feld.addEventListener('focus', function () {
-          if (window.innerHeight < 520 && !document.body.classList.contains('tippt')) return;
-          if (!document.body.classList.contains('tippt')) {
-            hoch = window.innerHeight;
-            setze(hoch * .6);
-            document.body.classList.add('tippt');
+        function setze(h) { stand = Math.round(h); document.body.style.setProperty('--sicht', stand + 'px'); }
+        function oeffne() {
+          if (offen() || window.innerHeight < 520) return;
+          hoch = window.innerHeight;
+          gleite(function () { setze(gemerkt || hoch * .6); document.body.classList.add('tippt'); });
+        }
+        // Erst wenn die Tastatur fertig ausgefahren ist, einmal auf die echte Hoehe nachziehen
+        function passe() {
+          if (!offen()) return;
+          var h = sicht ? sicht.height : 0;
+          if (h && h < hoch - 120) {
+            gemerkt = h;
+            if (Math.abs(h - stand) > 24) { gleite(function () { setze(h); }); return; }
           }
-          setTimeout(passe, 80);
-          setTimeout(passe, 400);
+          if (window.scrollY || (sicht && sicht.offsetTop > 1)) window.scrollTo(0, 0);
+        }
+        function spaeter() { clearTimeout(uhr); uhr = setTimeout(passe, 140); }
+
+        // Selbst fokussieren, bevor der Browser zum Feld springt
+        feld.addEventListener('touchstart', function (e) { start = e.touches[0].clientY; }, { passive: true });
+        feld.addEventListener('touchend', function (e) {
+          if (document.activeElement === feld || !e.cancelable || Math.abs(e.changedTouches[0].clientY - start) > 10) return;
+          e.preventDefault();
+          oeffne();
+          feld.focus({ preventScroll: true });
         });
+        feld.addEventListener('focus', function () { oeffne(); spaeter(); });
         // verzoegert, damit ein Tipp auf den Pfeil nicht ins Leere geht
         feld.addEventListener('blur', function () {
           setTimeout(function () {
-            if (document.activeElement !== feld) document.body.classList.remove('tippt');
-          }, 250);
+            if (document.activeElement !== feld && offen()) gleite(function () { document.body.classList.remove('tippt'); });
+          }, 120);
         });
-        if (sicht) sicht.addEventListener('resize', passe);
+        if (sicht) sicht.addEventListener('resize', spaeter);
       })();
 
       $('formular').addEventListener('submit', function (ereignis) {
