@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ff9a5a">
+  <title>NextRecap – Euer Urlaub als Recap</title>
+  <meta name="description" content="Euer Urlaub als Recap – aus der POV eurer Freunde. Trag dich auf die Warteliste ein.">
+  <link rel="canonical" href="https://ntjourney.de/nextrecap">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ntjourney.de/nextrecap">
+  <meta property="og:title" content="NextRecap – Euer Urlaub als Recap">
+  <meta property="og:description" content="Aus der POV eurer Freunde. Jetzt auf die Warteliste.">
+  <meta property="og:image" content="https://ntjourney.de/nextrecap/vorschau.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23ff9a5a'/%3E%3Cstop offset='1' stop-color='%23d4218b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M25 19v26l20-13z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preload" href="/nextrecap/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+
+  <style>
+    @font-face {
+      font-family: "Gabarito";
+      src: url("/nextrecap/gabarito.woff2") format("woff2");
+      font-weight: 400 900;
+      font-display: swap;
+    }
+
+    :root {
+      --tinte: #3a0a2c;
+      --apricot: #ff9a5a;
+      --koralle: #ff6d57;
+      --pink: #f04482;
+      --magenta: #bd1a80;
+      --papier: #fffaf7;
+      --rosa: #ffe6e4;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--magenta);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--tinte);
+      font: 500 17px/1.45 "Gabarito", system-ui, sans-serif;
+      background: linear-gradient(172deg, var(--apricot) 0%, var(--koralle) 34%, var(--pink) 66%, var(--magenta) 100%);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    h1, h2, h3, p { margin: 0; }
+    [hidden] { display: none !important; }
+
+    :focus-visible {
+      outline: 3px solid var(--tinte);
+      outline-offset: 3px;
+    }
+
+    .seite {
+      display: grid;
+      gap: 0 72px;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: calc(20px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+    }
+
+    .marke {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+
+    h1 {
+      margin-top: 26px;
+      font-size: clamp(35px, 10.2vw, 47px);
+      font-weight: 850;
+      line-height: 1;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+
+    .unterzeile {
+      margin-top: 16px;
+      font-size: 17px;
+      text-wrap: pretty;
+    }
+
+    /* Gesperrte Fotos hinter dem Formular: werden nach dem Eintragen scharf */
+    .stapel {
+      position: relative;
+      height: 158px;
+      margin-top: 26px;
+      transition: height .7s cubic-bezier(.2, .9, .25, 1);
+    }
+
+    .foto {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 124px;
+      height: 176px;
+      margin: 0 0 0 -62px;
+      overflow: hidden;
+      border: 5px solid var(--papier);
+      border-radius: 22px;
+      background: var(--tinte);
+      transform: translate(var(--x), var(--y)) rotate(var(--r));
+      transition: transform .7s cubic-bezier(.2, .9, .25, 1);
+    }
+
+    .foto:nth-child(1) { --x: -96px; --y: 16px; --r: -9deg; }
+    .foto:nth-child(2) { --x: 96px; --y: 16px; --r: 9deg; }
+    .foto:nth-child(3) { --x: 0px; --y: 0px; --r: -1deg; }
+
+    .foto svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      filter: blur(7px);
+      transform: scale(1.14);
+      transition: filter .9s ease .15s, transform .9s ease .15s;
+    }
+
+    .foto .schloss {
+      position: absolute;
+      top: 44px;
+      left: 50%;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-left: -22px;
+      border-radius: 50%;
+      background: var(--papier);
+      transition: opacity .3s, transform .3s;
+    }
+
+    .foto .schloss svg {
+      width: 20px;
+      height: 20px;
+      filter: none;
+      transform: none;
+    }
+
+    .foto .wer {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 2px 9px 3px;
+      border-radius: 99px;
+      background: var(--papier);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .foto:nth-child(2) .wer { left: auto; right: 8px; }
+
+    .offen .stapel { height: 192px; }
+    .offen .foto { transform: translate(var(--x), calc(var(--y) - 2px)) rotate(var(--r)); }
+    .offen .foto > svg { filter: none; transform: none; }
+    .offen .schloss { opacity: 0; transform: scale(.4); }
+
+    .karte {
+      position: relative;
+      padding: 22px 20px 18px;
+      border-radius: 30px;
+      background: var(--papier);
+    }
+
+    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+
+    legend, .feldname {
+      display: block;
+      padding: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    legend span { font-weight: 500; opacity: .75; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 18px;
+    }
+
+    .chips input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .chips label {
+      display: block;
+      padding: 10px 15px 11px;
+      border-radius: 99px;
+      background: var(--rosa);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .chips input:checked + label { background: var(--tinte); color: var(--papier); }
+    .chips input:focus-visible + label { outline: 3px solid var(--tinte); outline-offset: 3px; }
+
+    .email {
+      width: 100%;
+      height: 56px;
+      margin-top: 8px;
+      padding: 0 18px;
+      border: 2px solid #b0708f;
+      border-radius: 18px;
+      background: #fff;
+      font-size: 18px;
+      appearance: none;
+    }
+
+    .email::placeholder { color: #8d6079; opacity: 1; }
+    .email:focus { border-color: var(--tinte); outline: 3px solid rgba(240, 68, 130, .35); outline-offset: 0; }
+    .email[aria-invalid="true"] { border-color: #b3122f; }
+
+    .fehler {
+      margin-top: 8px;
+      color: #a50f2a;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .knopf {
+      display: block;
+      width: 100%;
+      min-height: 60px;
+      margin-top: 12px;
+      padding: 10px 18px 12px;
+      border: 0;
+      border-radius: 20px;
+      background: var(--tinte);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 750;
+      transition: transform .12s ease;
+    }
+
+    .knopf:active { transform: scale(.98); }
+    .knopf[disabled] { opacity: .7; cursor: default; }
+
+    .hinweis {
+      margin-top: 12px;
+      font-size: clamp(11.5px, 3.3vw, 13.5px);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    a { color: inherit; text-underline-offset: 3px; }
+
+    .falle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    .fertig { text-align: center; }
+    .fertig h2 { font-size: 31px; font-weight: 850; line-height: 1.05; letter-spacing: -.03em; outline: none; }
+    .fertig p { margin-top: 8px; text-wrap: balance; }
+    .fertig .knopf { margin-top: 20px; }
+    .fertig .link { margin: 12px 0 2px; font-size: 15px; user-select: all; -webkit-user-select: all; }
+
+    .punkte {
+      display: grid;
+      gap: 10px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .punkte li {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 0 12px;
+      align-items: center;
+      padding: 14px 18px 15px 14px;
+      border-radius: 24px;
+      background: rgba(255, 250, 247, .9);
+    }
+
+    .punkte .bild { font-size: 32px; line-height: 1; text-align: center; }
+    .punkte h3 { font-size: 18px; font-weight: 750; line-height: 1.2; }
+    .punkte p { margin-top: 2px; font-size: 16px; line-height: 1.3; }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 20px;
+      margin-top: 30px;
+      color: #fff;
+      font-size: 15px;
+    }
+
+    .sprache { display: flex; align-items: center; gap: 2px; margin-left: -10px; }
+
+    .sprache button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 10px;
+      border: 0;
+      background: none;
+      color: #fff;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .sprache button[aria-pressed="true"] { font-weight: 800; text-decoration: none; }
+    .rechtliches { display: flex; flex-wrap: wrap; gap: 0 18px; }
+    .rechtliches a { padding: 11px 0; }
+    footer :focus-visible { outline-color: #fff; }
+
+    @media (min-width: 900px) {
+      .seite {
+        grid-template-columns: 1fr 440px;
+        grid-template-rows: auto auto 1fr auto;
+        align-content: center;
+        max-width: 1080px;
+        min-height: 100vh;
+        padding: 36px 40px 28px;
+      }
+
+      .kopf { grid-column: 1; grid-row: 2; }
+      .marke { grid-column: 1 / -1; font-size: 24px; }
+      .anmeldung { grid-column: 2; grid-row: 2 / span 2; align-self: center; }
+      .punkte { grid-column: 1; grid-row: 3; align-content: start; max-width: 500px; margin-top: 30px; }
+      footer { grid-column: 1 / -1; }
+      h1 { margin-top: 48px; font-size: 62px; }
+      .unterzeile { max-width: 500px; margin-top: 20px; font-size: 19px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="seite">
+    <div class="marke" translate="no">NextRecap</div>
+
+    <header class="kopf">
+      <h1 data-t="titel">Euer Urlaub als Recap – aus der POV eurer Freunde.</h1>
+      <p class="unterzeile" data-t="unter">Jeder hat nur eine feste Anzahl an Fotos &amp; kurzen Clips. Erst nach dem Urlaub, Festival oder der Party wird alles freigeschaltet und automatisch zusammengeschnitten.</p>
+    </header>
+
+    <main class="anmeldung" id="anmeldung">
+      <div class="stapel" aria-hidden="true">
+        <div class="foto">
+          <svg viewBox="0 0 120 170" preserveAspectRatio="xMidYMid slice">
+            <rect width="120" height="170" fill="#2b1a6b"/>
+            <path d="M24 78 0 0h34zM60 78 40 0h40zM96 78 86 0h34z" fill="#8f7bff" opacity=".55"/>
+            <path d="M44 78 70 0h26zM76 78 14 0h22z" fill="#ff5fa8" opacity=".5"/>
+            <path d="M12 78h96v38H12z" fill="#140b3a"/>
+            <path d="M18 84h22v26H18zM80 84h22v26H80z" fill="#ffcf4a"/>
+            <circle cx="60" cy="92" r="6" fill="#fff"/><path d="M52 116c0-22 16-22 16 0z" fill="#fff"/>
+            <g fill="#0c0626"><circle cx="14" cy="126" r="9"/><circle cx="36" cy="132" r="10"/><circle cx="61" cy="126" r="10"/><circle cx="86" cy="133" r="10"/><circle cx="108" cy="126" r="9"/><path d="M0 134h120v36H0z"/><path d="M44 130 50 98l5 1-4 34zM98 130l-6-30 5-1 7 30zM22 128 18 100l5-1 5 28z"/></g>
+            <g fill="#ffe27a"><path d="m30 30 5 2-2 5-5-2zM88 44l5 1-1 5-5-1zM56 18l4 3-3 4-4-3z"/></g>
+          </svg>
+          <span class="wer" translate="no">Lena</span>
+          <span class="schloss"><svg viewBox="0 0 24 24" fill="#3a0a2c"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2.500 0h5V7a2.500 2.500 0 0 0-5 0z"/></svg></span>
+        </div>
+        <div class="foto">
+          <svg viewBox="0 0 120 170" preserveAspectRatio="xMidYMid slice">
+            <rect width="120" height="170" fill="#ffd35c"/>
+            <circle cx="82" cy="52" r="20" fill="#fff3c4"/>
+            <path d="m0 92 30-38 24 28 22-20 44 34v20H0z" fill="#3f8f6d"/>
+            <path d="M0 100h120v70H0z" fill="#7cc48a"/>
+            <path d="M52 96h16l44 74H8z" fill="#474060"/>
+            <path d="M58.500 100h3l1 10h-5zM57 118h6l2 14h-10zM54 142h12l4 28H50z" fill="#fff"/>
+            <rect x="30" y="112" width="60" height="36" rx="10" fill="#e8413f"/>
+            <path d="M38 114c2-20 6-24 22-24s20 4 22 24z" fill="#e8413f"/>
+            <path d="M45 111c2-13 4-15 15-15s13 2 15 15z" fill="#bfeaf5"/>
+            <path d="M42 80h36v8H42z" fill="#8a5a3a"/><path d="M47 68h14v12H47z" fill="#2f6fd0"/><path d="M63 72h12v8H63z" fill="#ff9a5a"/>
+            <path d="M34 124h12v7H34zM74 124h12v7H74z" fill="#ffd9a0"/>
+            <path d="M36 146h12v10H36zM72 146h12v10H72z" fill="#241c36"/>
+          </svg>
+          <span class="wer" translate="no">Mia</span>
+          <span class="schloss"><svg viewBox="0 0 24 24" fill="#3a0a2c"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2.500 0h5V7a2.500 2.500 0 0 0-5 0z"/></svg></span>
+        </div>
+        <div class="foto">
+          <svg viewBox="0 0 120 170" preserveAspectRatio="xMidYMid slice">
+            <rect width="120" height="170" fill="#7fe0e6"/>
+            <circle cx="28" cy="50" r="15" fill="#fff6cf"/>
+            <path d="m0 98 26-34 20 22 30-40 44 52v12H0z" fill="#2f9aa8"/>
+            <path d="M0 104h120v66H0z" fill="#0f6f9c"/>
+            <path d="M8 124h30v4H8zM70 138h38v4H70zM20 154h26v4H20zM82 116h26v4H82z" fill="#7fe0e6" opacity=".7"/>
+            <path d="M76 100h44v9H76zM84 109h6v24h-6zM106 109h6v28h-6z" fill="#8a4f32"/>
+            <g stroke="#3a1a2c" stroke-width="7" stroke-linecap="round" fill="none"><path d="M54 66v18M54 84l-11 9M54 84l12 7M54 70 40 60M54 70l14-11"/></g>
+            <path d="M49 78h11l3 10H46z" fill="#ff5a5f"/>
+            <circle cx="54" cy="54" r="8" fill="#3a1a2c"/>
+          </svg>
+          <span class="wer" translate="no">Jonas</span>
+          <span class="schloss"><svg viewBox="0 0 24 24" fill="#3a0a2c"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2.500 0h5V7a2.500 2.500 0 0 0-5 0z"/></svg></span>
+        </div>
+      </div>
+
+      <div class="karte">
+        <form id="formular" novalidate>
+          <fieldset>
+            <legend><b data-t="anlass">Was steht an?</b> <span data-t="freiwillig">(optional)</span></legend>
+            <div class="chips">
+              <div><input type="checkbox" name="anlass" id="a1" value="jungs_maedelsurlaub"><label for="a1" data-t="a1">Jungs-/Mädelsurlaub</label></div>
+              <div><input type="checkbox" name="anlass" id="a2" value="festival"><label for="a2" data-t="a2">Festival</label></div>
+              <div><input type="checkbox" name="anlass" id="a3" value="kurztrip"><label for="a3" data-t="a3">Kurztrip</label></div>
+              <div><input type="checkbox" name="anlass" id="a4" value="party"><label for="a4" data-t="a4">Party</label></div>
+            </div>
+          </fieldset>
+
+          <label class="feldname" for="email" data-t="email">E-Mail</label>
+          <input class="email" id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="du@mail.de" aria-describedby="fehler" required>
+          <div class="falle" aria-hidden="true"><label>Website <input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <p class="fehler" id="fehler" role="alert" hidden></p>
+
+          <button class="knopf" id="absenden" type="submit" data-t="senden">Auf die Warteliste 🚀</button>
+          <p class="hinweis"><span data-t="hinweis">Mit Klick stimmst du Mails zum Launch zu.</span> <a data-t="datenschutz" data-href="datenschutzAbschnitt" href="/datenschutz.html#nextrecap">Datenschutz</a></p>
+        </form>
+
+        <div class="fertig" id="fertig" hidden>
+          <h2 id="fertig-titel" tabindex="-1" data-t="fertigTitel">Du bist drauf! 🎉</h2>
+          <p data-t="fertigText">Wir schreiben dir, sobald NextRecap startet. Schick den Link in eure Gruppe, damit alle dabei sind.</p>
+          <button class="knopf" id="kopieren" type="button" aria-live="polite" data-t="kopieren">Link für die Gruppe kopieren</button>
+          <p class="link" translate="no">https://ntjourney.de/nextrecap</p>
+        </div>
+      </div>
+    </main>
+
+    <ul class="punkte">
+      <li><span class="bild" aria-hidden="true">📸</span><div><h3 data-t="p1">Begrenzte Schüsse</h3><p data-t="p1t">Gleich viele für alle. Jeder zählt.</p></div></li>
+      <li><span class="bild" aria-hidden="true">🔒</span><div><h3 data-t="p2">Geheimer Reveal danach</h3><p data-t="p2t">Bis zum Schluss sieht keiner etwas.</p></div></li>
+      <li><span class="bild" aria-hidden="true">🎬</span><div><h3 data-t="p3">Automatischer Video-Edit</h3><p data-t="p3t">Alle Blickwinkel in einem Video.</p></div></li>
+    </ul>
+
+    <footer>
+      <div class="sprache" role="group" aria-label="Sprache / Language">
+        <button type="button" data-sprache="de" lang="de" aria-pressed="true">DE</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-sprache="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+      <nav class="rechtliches" aria-label="Legal">
+        <a data-href="legal" href="/legal.html">Legal Information</a>
+        <a data-t="datenschutz" data-href="datenschutz" href="/datenschutz.html">Datenschutz</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var LINK = 'https://ntjourney.de/nextrecap';
+      var ZIEL = 'https://next-round-f1d727ea.base44.app/functions/nextrecapWarteliste';
+
+      var TEXTE = {
+        de: {
+          seite: 'NextRecap – Euer Urlaub als Recap',
+          titel: 'Euer Urlaub als Recap – aus der POV eurer Freunde.',
+          unter: 'Jeder hat nur eine feste Anzahl an Fotos & kurzen Clips. Erst nach dem Urlaub, Festival oder der Party wird alles freigeschaltet und automatisch zusammengeschnitten.',
+          anlass: 'Was steht an?', freiwillig: '(optional)',
+          a1: 'Jungs-/Mädelsurlaub', a2: 'Festival', a3: 'Kurztrip', a4: 'Party',
+          email: 'E-Mail', platzhalter: 'du@mail.de',
+          senden: 'Auf die Warteliste 🚀', sendet: 'Moment …',
+          hinweis: 'Mit Klick stimmst du Mails zum Launch zu.', datenschutz: 'Datenschutz',
+          fertigTitel: 'Du bist drauf! 🎉',
+          fertigText: 'Wir schreiben dir, sobald NextRecap startet. Schick den Link in eure Gruppe, damit alle dabei sind.',
+          kopieren: 'Link für die Gruppe kopieren', kopiert: 'Link kopiert ✓', kopierFehler: 'Link unten gedrückt halten',
+          p1: 'Begrenzte Schüsse', p1t: 'Gleich viele für alle. Jeder zählt.',
+          p2: 'Geheimer Reveal danach', p2t: 'Bis zum Schluss sieht keiner etwas.',
+          p3: 'Automatischer Video-Edit', p3t: 'Alle Blickwinkel in einem Video.',
+          fehlerEmail: 'Bitte prüf deine E-Mail-Adresse.',
+          fehlerNetz: 'Eintragen hat nicht geklappt. Prüf dein Internet und versuch es noch mal.'
+        },
+        en: {
+          seite: 'NextRecap – Your trip as a recap',
+          titel: 'Your trip as a recap — from your friends\' POV.',
+          unter: 'Everyone gets a fixed number of photos & short clips. Only after the trip, festival or party does everything unlock and get edited together automatically.',
+          anlass: 'What\'s coming up?', freiwillig: '(optional)',
+          a1: 'Boys\'/girls\' trip', a2: 'Festival', a3: 'Short trip', a4: 'Party',
+          email: 'Email', platzhalter: 'you@mail.com',
+          senden: 'Join the waitlist 🚀', sendet: 'One moment …',
+          hinweis: 'By joining you agree to launch emails.', datenschutz: 'Privacy',
+          fertigTitel: 'You\'re on the list! 🎉',
+          fertigText: 'We\'ll email you when NextRecap launches. Send the link to your group so everyone\'s in.',
+          kopieren: 'Copy link for your group', kopiert: 'Link copied ✓', kopierFehler: 'Press and hold the link below',
+          p1: 'Limited shots', p1t: 'Same number for everyone.',
+          p2: 'Secret reveal afterwards', p2t: 'No peeking until the end.',
+          p3: 'Automatic video edit', p3t: 'Every point of view in one video.',
+          fehlerEmail: 'Please check your email address.',
+          fehlerNetz: 'Couldn\'t add you. Check your connection and try again.'
+        }
+      };
+
+      var LINKS = {
+        de: { legal: '/legal.html', datenschutz: '/datenschutz.html', datenschutzAbschnitt: '/datenschutz.html#nextrecap' },
+        en: { legal: '/en/legal.html', datenschutz: '/en/privacy-policy.html', datenschutzAbschnitt: '/en/privacy-policy.html#nextrecap' }
+      };
+
+      var $ = function (id) { return document.getElementById(id); };
+      var alle = function (wahl) { return Array.prototype.slice.call(document.querySelectorAll(wahl)); };
+      var sprache = 'de';
+      var fehlerArt = '';
+      var laeuft = false;
+
+      function setzeSprache(neu) {
+        sprache = neu;
+        var t = TEXTE[neu];
+        document.documentElement.lang = neu;
+        document.title = t.seite;
+        alle('[data-t]').forEach(function (el) { el.textContent = t[el.getAttribute('data-t')]; });
+        alle('[data-href]').forEach(function (el) { el.href = LINKS[neu][el.getAttribute('data-href')]; });
+        alle('[data-sprache]').forEach(function (el) { el.setAttribute('aria-pressed', String(el.getAttribute('data-sprache') === neu)); });
+        $('email').placeholder = t.platzhalter;
+        if (laeuft) $('absenden').textContent = t.sendet;
+        if (fehlerArt) $('fehler').textContent = t[fehlerArt];
+      }
+
+      function zeigeFehler(art) {
+        fehlerArt = art;
+        $('fehler').hidden = !art;
+        $('fehler').textContent = art ? TEXTE[sprache][art] : '';
+        if (art === 'fehlerEmail') $('email').setAttribute('aria-invalid', 'true');
+        else $('email').removeAttribute('aria-invalid');
+      }
+
+      // Sprache: ?lang=en im Link, sonst Sprache des Geräts.
+      var wunsch = /[?&]lang=(de|en)\b/.exec(location.search);
+      var geraet = String((navigator.languages && navigator.languages[0]) || navigator.language || 'de').toLowerCase();
+      setzeSprache(wunsch ? wunsch[1] : (geraet.indexOf('de') === 0 ? 'de' : 'en'));
+
+      alle('[data-sprache]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          setzeSprache(el.getAttribute('data-sprache'));
+          try { history.replaceState(null, '', '?lang=' + sprache); } catch (e) { /* egal */ }
+        });
+      });
+
+      // Anlass: höchstens einer, nochmal antippen wählt ihn wieder ab.
+      var anlaesse = alle('input[name="anlass"]');
+      anlaesse.forEach(function (el) {
+        el.addEventListener('change', function () {
+          if (el.checked) anlaesse.forEach(function (x) { if (x !== el) x.checked = false; });
+        });
+      });
+
+      $('email').addEventListener('input', function () { if (fehlerArt) zeigeFehler(''); });
+
+      $('formular').addEventListener('submit', function (ereignis) {
+        ereignis.preventDefault();
+        if (laeuft) return;
+        var email = $('email').value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          zeigeFehler('fehlerEmail');
+          $('email').focus();
+          return;
+        }
+        zeigeFehler('');
+        laeuft = true;
+        $('absenden').disabled = true;
+        $('absenden').textContent = TEXTE[sprache].sendet;
+
+        var gewaehlt = anlaesse.filter(function (x) { return x.checked; })[0];
+        var abbruch = new AbortController();
+        var uhr = setTimeout(function () { abbruch.abort(); }, 20000);
+
+        fetch(ZIEL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, trip_type: gewaehlt ? gewaehlt.value : undefined, lang: sprache, website: $('website').value }),
+          signal: abbruch.signal
+        }).then(function (r) {
+          return r.json().then(function (d) {
+            if (d && d.ok) fertig();
+            else zeigeFehler(d && d.grund === 'email' ? 'fehlerEmail' : 'fehlerNetz');
+          });
+        }).catch(function () {
+          zeigeFehler('fehlerNetz');
+        }).then(function () {
+          clearTimeout(uhr);
+          laeuft = false;
+          $('absenden').disabled = false;
+          $('absenden').textContent = TEXTE[sprache].senden;
+        });
+      });
+
+      function fertig() {
+        $('formular').hidden = true;
+        $('fertig').hidden = false;
+        $('anmeldung').classList.add('offen');
+        $('fertig-titel').focus({ preventScroll: true });
+        var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        $('anmeldung').scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' });
+      }
+
+      // In-App-Browser (TikTok, Instagram) sperren oft die Zwischenablage: Ersatzweg über ein Textfeld.
+      function kopiereAlt() {
+        var feld = document.createElement('textarea');
+        feld.value = LINK;
+        feld.setAttribute('readonly', '');
+        feld.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px';
+        document.body.appendChild(feld);
+        feld.select();
+        feld.setSelectionRange(0, LINK.length);
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(feld);
+        return ok;
+      }
+
+      var kopierUhr;
+      $('kopieren').addEventListener('click', function () {
+        var melde = function (ok) {
+          $('kopieren').textContent = TEXTE[sprache][ok ? 'kopiert' : 'kopierFehler'];
+          clearTimeout(kopierUhr);
+          kopierUhr = setTimeout(function () { $('kopieren').textContent = TEXTE[sprache].kopieren; }, 2500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(LINK).then(function () { melde(true); }, function () { melde(kopiereAlt()); });
+        } else {
+          melde(kopiereAlt());
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
