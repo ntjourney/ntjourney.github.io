@@ -120,7 +120,9 @@ export function starte(leinwand, platz, modellUrl, opt = {}) {
 
   fetch(modellUrl).then((r) => { if (!r.ok) throw new Error('Modell'); return r.arrayBuffer(); }).then((b) => {
     const [rand, flanke, tief, platte, fase] = geometrien(b);
-    logo.add(new Mesh(rand, new MeshPhysicalMaterial({ color: '#ffffff', emissive: '#ffffff', emissiveIntensity: .16, metalness: .12, roughness: .3, envMapIntensity: .9, clearcoat: .6, clearcoatRoughness: .12 })));
+    logo.add(new Mesh(rand, new MeshPhysicalMaterial(opt.silber
+      ? { color: '#f1efed', emissive: '#ffffff', emissiveIntensity: .07, metalness: .7, roughness: .28, envMapIntensity: 1.7, clearcoat: .6, clearcoatRoughness: .12 }
+      : { color: '#ffffff', emissive: '#ffffff', emissiveIntensity: .16, metalness: .12, roughness: .3, envMapIntensity: .9, clearcoat: .6, clearcoatRoughness: .12 })));
     const metall = new MeshPhysicalMaterial({ color: '#07718a', metalness: 1, roughness: .26, envMapIntensity: .8 });
     // wie im Logo: vorne an der Kante hell, nach hinten ins Schwarze
     metall.onBeforeCompile = (s) => {
@@ -149,7 +151,7 @@ export function starte(leinwand, platz, modellUrl, opt = {}) {
       if (Math.abs(tempo) < .9) { const ziel = Math.round(dreh / (2 * Math.PI)) * 2 * Math.PI; dreh += (ziel - dreh) * (1 - Math.exp(-dt * 2.4)); } }
     const auf = Math.min(1, (zeit - startZeit) / 1.1), rein = ruhig || opt.foto ? 1 : 1 - (1 - auf) ** 4;
     const r = platz.getBoundingClientRect(), c = leinwand.getBoundingClientRect();
-    const zb = Math.min(r.width * .93, r.height * 1.16, 500);
+    const zb = Math.min(r.width * .93, r.height * (opt.nurLogo ? 1 : 1.16), 500);
     // Wechselt der Platz (z. B. nach dem Eintragen), gleitet das N mit
     const f = ort ? 1 - Math.exp(-dt * 6) : 1;
     ort = ort || { x: 0, y: 0, b: 0 };
