@@ -83,6 +83,7 @@
       .rand, .blende { display: block; position: fixed; left: 0; width: 100%; pointer-events: none; }
       .rand { z-index: 1; height: 5px; }
       .blende { z-index: -1; height: 120px; }
+      .blende.oben { height: 56px; }
       .rand.oben, .blende.oben { top: 0; }
       .rand.unten-rand, .blende.unten-rand { bottom: 0; }
       .rand.oben { background-color: #ec795a; }
@@ -273,6 +274,13 @@
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; animation: none !important; }
     }
+
+    /* Tastatur offen: alles rueckt in den sichtbaren Teil ueber der Tastatur */
+    body.tippt .seite { min-height: 0; height: var(--sicht); padding-bottom: 36px; }
+    body.tippt .seite::before { flex: 0 0 auto; min-height: 34px; }
+    body.tippt .platz { flex: 1 1 0; min-height: 80px; max-height: 240px; }
+    body.tippt .unten { flex: 0 0 auto; padding-bottom: 8px; }
+    body.tippt footer { display: none; }
   </style>
 </head>
 
@@ -437,6 +445,36 @@
       }
 
       $('email').addEventListener('input', function () { if (fehlerArt) zeigeFehler(''); });
+
+      /* ---------- Tastatur auf dem Handy: N und Name bleiben sichtbar ---------- */
+      (function () {
+        if (!window.matchMedia || !matchMedia('(pointer: coarse)').matches) return;
+        var feld = $('email'), sicht = window.visualViewport, hoch = 0;
+        function setze(h) { document.body.style.setProperty('--sicht', Math.round(h) + 'px'); }
+        function passe() {
+          if (!document.body.classList.contains('tippt')) return;
+          // Erst wenn die Tastatur wirklich da ist, die echte Hoehe nehmen
+          if (sicht && sicht.height < hoch - 120) setze(sicht.height);
+          window.scrollTo(0, 0);
+        }
+        feld.addEventListener('focus', function () {
+          if (window.innerHeight < 520 && !document.body.classList.contains('tippt')) return;
+          if (!document.body.classList.contains('tippt')) {
+            hoch = window.innerHeight;
+            setze(hoch * .6);
+            document.body.classList.add('tippt');
+          }
+          setTimeout(passe, 80);
+          setTimeout(passe, 400);
+        });
+        // verzoegert, damit ein Tipp auf den Pfeil nicht ins Leere geht
+        feld.addEventListener('blur', function () {
+          setTimeout(function () {
+            if (document.activeElement !== feld) document.body.classList.remove('tippt');
+          }, 250);
+        });
+        if (sicht) sicht.addEventListener('resize', passe);
+      })();
 
       $('formular').addEventListener('submit', function (ereignis) {
         ereignis.preventDefault();
