@@ -34,7 +34,7 @@
       .rand.fuss, .blende.fuss { bottom: 0; }
       .rand.oben { background-color: #14e9ff; }
       .rand.fuss { background-color: #0088c8; }
-      .blende.oben { height: 70px; background: linear-gradient(#14e9ff, rgba(20, 233, 255, 0)); }
+      .blende.oben { height: 34px; background: linear-gradient(#14e9ff, rgba(20, 233, 255, 0)); }
       .blende.fuss { background: linear-gradient(rgba(0, 136, 200, 0), #0088c8); }
     }
 
@@ -44,7 +44,8 @@
     .platz img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
     main { flex: 1.1 0 auto; width: 100%; max-width: 400px; padding: 14px 0 18px; text-align: center; }
-    h1 { font: italic 900 clamp(46px, 13.6vw, 62px)/1 "Saira", -apple-system, system-ui, sans-serif; letter-spacing: -.015em; margin-bottom: 26px; }
+    h1 { font: italic 900 clamp(46px, 13.6vw, 62px)/1 "Saira", -apple-system, system-ui, sans-serif; letter-spacing: -.015em; margin-bottom: 8px; }
+    .unter { margin-bottom: 26px; font-size: 21px; font-weight: 600; line-height: 1.25; }
 
     .laden > *:active { transform: scale(.97); }
 
@@ -95,6 +96,7 @@
     <div class="platz" id="platz" aria-hidden="true"></div>
     <main>
       <h1 translate="no">NextRound</h1>
+      <p class="unter" data-t="unter">Die Multiplayer-Party-App</p>
       <div class="laden">
         <a href="https://nextround.website/">
           <svg class="linie" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.5 4 5.7 4 9.2s-1.4 6.7-4 9.2c-2.6-2.5-4-5.7-4-9.2s1.4-6.7 4-9.2Z"/></svg>Website</a>
@@ -133,8 +135,8 @@
   <script>
     (function () {
       var TEXTE = {
-        de: { seite: 'NextRound. Die Multiplayer-Party-App.', iBald: 'Bald im App Store', iText: 'Bis dahin spielst du am iPhone im Browser, in derselben Lobby wie deine Freunde mit Android.', iKnopf: 'Im Browser spielen', iZu: 'Schließen' },
-        en: { seite: 'NextRound. The multiplayer party app.', iBald: 'Coming soon to the App Store', iText: 'Until then, play in your iPhone browser, in the same lobby as your friends on Android.', iKnopf: 'Play in browser', iZu: 'Close' }
+        de: { seite: 'NextRound. Die Multiplayer-Party-App.', unter: 'Die Multiplayer-Party-App', iBald: 'Bald im App Store', iText: 'Bis dahin spielst du am iPhone im Browser, in derselben Lobby wie deine Freunde mit Android.', iKnopf: 'Im Browser spielen', iZu: 'Schließen' },
+        en: { seite: 'NextRound. The multiplayer party app.', unter: 'The multiplayer party app', iBald: 'Coming soon to the App Store', iText: 'Until then, play in your iPhone browser, in the same lobby as your friends on Android.', iKnopf: 'Play in browser', iZu: 'Close' }
       };
       var $ = function (id) { return document.getElementById(id); };
       var alle = function (w) { return Array.prototype.slice.call(document.querySelectorAll(w)); };
