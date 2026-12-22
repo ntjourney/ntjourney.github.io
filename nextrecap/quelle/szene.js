@@ -149,7 +149,7 @@ export function starte(leinwand, platz, modellUrl, opt = {}) {
       if (Math.abs(tempo) < .9) { const ziel = Math.round(dreh / (2 * Math.PI)) * 2 * Math.PI; dreh += (ziel - dreh) * (1 - Math.exp(-dt * 2.4)); } }
     const auf = Math.min(1, (zeit - startZeit) / 1.1), rein = ruhig || opt.foto ? 1 : 1 - (1 - auf) ** 4;
     const r = platz.getBoundingClientRect(), c = leinwand.getBoundingClientRect();
-    const zb = Math.min(r.width * .97, r.height * 1.2, 540);
+    const zb = Math.min(r.width * .93, r.height * 1.04, 500);
     // Wechselt der Platz (z. B. nach dem Eintragen), gleitet das N mit
     const f = ort ? 1 - Math.exp(-dt * 6) : 1;
     ort = ort || { x: 0, y: 0, b: 0 };

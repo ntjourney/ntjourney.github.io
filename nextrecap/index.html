@@ -87,7 +87,7 @@
       width: 100%;
       max-width: 620px;
       min-height: 210px;
-      margin-top: 4vh;
+      margin-top: 3vh;
       cursor: grab;
       touch-action: pan-y;
       user-select: none;
@@ -109,7 +109,19 @@
     .unten {
       width: 100%;
       max-width: 400px;
-      padding-bottom: 5vh;
+      padding-bottom: 4vh;
+    }
+
+    /* Startansicht: Feld sitzt hoeher, unten bleibt Luft */
+    #formular { padding-bottom: 9vh; }
+
+    h1 {
+      margin-bottom: 22px;
+      font-size: clamp(38px, 11.4vw, 50px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -.04em;
+      text-align: center;
     }
 
     .zeile {
@@ -231,6 +243,8 @@
     @media (max-height: 520px) and (orientation: landscape) {
       .platz { min-height: 150px; margin-top: 8px; }
       .unten { padding-bottom: 8px; }
+      #formular { padding-bottom: 0; }
+      h1 { margin-bottom: 12px; font-size: 30px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -243,12 +257,11 @@
   <canvas id="szene" aria-hidden="true"></canvas>
 
   <div class="seite">
-    <h1 class="unsichtbar" data-t="titel">NextRecap: Euer Urlaub als Recap – aus der POV eurer Freunde.</h1>
-
     <div class="platz" id="platz" aria-hidden="true"></div>
 
     <main class="unten">
       <form id="formular" novalidate>
+        <h1><span translate="no">NextRecap</span><span class="unsichtbar" data-t="titel">: Euer Urlaub als Recap – aus der POV eurer Freunde.</span></h1>
         <div class="zeile">
           <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="send" maxlength="254" placeholder="E-Mail-Adresse eingeben" aria-label="E-Mail-Adresse eingeben" aria-describedby="fehler hinweis" required>
           <button class="pfeil" id="absenden" type="submit" aria-label="Auf die Warteliste">
@@ -296,7 +309,7 @@
       var TEXTE = {
         de: {
           seite: 'NextRecap – Euer Urlaub als Recap',
-          titel: 'NextRecap: Euer Urlaub als Recap – aus der POV eurer Freunde.',
+          titel: ': Euer Urlaub als Recap – aus der POV eurer Freunde.',
           platzhalter: 'E-Mail-Adresse eingeben', senden: 'Auf die Warteliste',
           hinweis: 'Mit Klick erlaubst du Mails zu NextRecap.', datenschutz: 'Datenschutz',
           mailTitel: 'Fast geschafft.', mailInfo: 'Tipp noch auf den Link in der Mail, die wir dir gerade schicken.',
@@ -310,7 +323,7 @@
         },
         en: {
           seite: 'NextRecap – Your trip as a recap',
-          titel: 'NextRecap: Your trip as a recap — from your friends\' POV.',
+          titel: ': Your trip as a recap — from your friends\' POV.',
           platzhalter: 'Enter your email', senden: 'Join the waitlist',
           hinweis: 'By joining you agree to NextRecap emails.', datenschutz: 'Privacy',
           mailTitel: 'Almost there.', mailInfo: 'Now tap the link in the email we\'re sending you.',
