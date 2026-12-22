@@ -476,17 +476,15 @@
         function oeffne() {
           if (offen() || window.innerHeight < 520) return;
           hoch = window.innerHeight;
-          gleite(function () { setze(gemerkt || hoch * .6); document.body.classList.add('tippt'); });
+          gleite(function () { setze(Math.min(gemerkt || 9999, hoch * .54)); document.body.classList.add('tippt'); });
         }
-        // Erst wenn die Tastatur fertig ausgefahren ist, einmal auf die echte Hoehe nachziehen
+        // Die Hoehe ist von Anfang an knapp gewaehlt, damit es bei EINER Bewegung bleibt.
+        // Nachgerueckt wird nur, wenn die Tastatur das Feld sonst verdecken wuerde (Feld endet 44px ueber der Kante).
         function passe() {
           if (!offen()) return;
           var h = sicht ? sicht.height : 0;
-          if (h && h < hoch - 120) {
-            gemerkt = h;
-            if (Math.abs(h - stand) > 24) { gleite(function () { setze(h); }); return; }
-          }
-          if (window.scrollY || (sicht && sicht.offsetTop > 1)) window.scrollTo(0, 0);
+          if (h && h < hoch - 120 && h < stand - 34) { gemerkt = h + 10; gleite(function () { setze(gemerkt); }); return; }
+          if (window.scrollY > 4 || (sicht && sicht.offsetTop > 20)) window.scrollTo(0, 0);
         }
         function spaeter() { clearTimeout(uhr); uhr = setTimeout(passe, 140); }
 
