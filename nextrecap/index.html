@@ -212,7 +212,6 @@
     .fertig h2 { font-size: 30px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; outline: 0; }
     .fertig .info { margin-top: 6px; font-size: 17px; text-wrap: balance; }
     .fertig fieldset { border: 0; min-width: 0; }
-    .fertig fieldset[hidden] + .kopieren { margin-top: 22px; }
     .fertig legend { width: 100%; padding: 14px 0 0; font-size: 17px; font-weight: 600; }
 
     .wahl {
@@ -222,7 +221,7 @@
       margin: 12px 0 8px;
     }
 
-    .wahl button, .kopieren {
+    .wahl button {
       min-height: 52px;
       padding: 8px 12px;
       border: 0;
@@ -235,8 +234,10 @@
 
     .wahl button { background: rgba(60, 0, 32, .34); color: #fff; }
     .wahl button[aria-pressed="true"] { background: #fff; color: var(--schwarz); }
-    .wahl button:active, .kopieren:active { transform: scale(.97); }
-    .kopieren { display: block; width: 100%; margin-top: 8px; background: var(--schwarz); color: #fff; font-size: 17px; }
+    .wahl button:active { transform: scale(.97); }
+    .wahl button[data-anlass="anderes"] { grid-column: 1 / -1; }
+    #eigen { text-align: left; }
+    #eigen[hidden] { display: none; }
 
     footer {
       display: flex;
@@ -318,9 +319,14 @@
             <button type="button" data-anlass="festival" data-t="a2" aria-pressed="false">Festival</button>
             <button type="button" data-anlass="kurztrip" data-t="a3" aria-pressed="false">Kurztrip</button>
             <button type="button" data-anlass="party" data-t="a4" aria-pressed="false">Party</button>
+            <button type="button" data-anlass="anderes" data-t="a5" aria-pressed="false">Anderes</button>
           </div>
+          <form class="zeile" id="eigen" novalidate hidden>
+            <input id="eigen-text" type="text" maxlength="100" enterkeyhint="send" autocomplete="off" placeholder="Wofür denn?" aria-label="Wofür denn?">
+            <button class="pfeil" type="submit" aria-label="OK"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </form>
+          <p class="info" id="danke" role="status" data-t="danke" hidden>Danke!</p>
         </fieldset>
-        <button class="kopieren" id="kopieren" type="button" aria-live="polite" data-t="kopieren">Link für die Gruppe kopieren</button>
       </div>
     </main>
 
@@ -338,7 +344,6 @@
 
   <script>
     (function () {
-      var LINK = 'https://ntjourney.de/nextrecap';
       var ZIEL = 'https://next-round-f1d727ea.base44.app/functions/nextrecapWarteliste';
 
       var TEXTE = {
@@ -347,11 +352,10 @@
           titel: ': Euer Urlaub als Recap – aus der POV eurer Freunde.',
           platzhalter: 'E-Mail-Adresse eingeben', senden: 'Auf die Warteliste',
           unter: 'Warteliste', hinweis: 'Mit dem Eintragen erlaubst du uns, dir Mails zu NextRecap zu senden.', datenschutz: 'Datenschutz',
-          mailTitel: 'Fast geschafft.', mailInfo: 'Tipp noch auf den Link in der Mail, die wir dir gerade schicken.',
+          mailTitel: 'Fast geschafft.', mailInfo: 'Bestätige noch die Mail in deinem Postfach. Schau auch im Spam nach.',
           dabeiTitel: 'Du bist dabei.', dabeiInfo: 'Wir melden uns, sobald NextRecap startet.',
-          frage: 'Was steht bei euch an?',
-          a1: 'Jungs-/Mädelsurlaub', a2: 'Festival', a3: 'Kurztrip', a4: 'Party',
-          kopieren: 'Link für die Gruppe kopieren', kopiert: 'Link kopiert',
+          frage: 'Wofür würdest du NextRecap nutzen?',
+          a1: 'Jungs-/Mädelsurlaub', a2: 'Festival', a3: 'Kurztrip', a4: 'Party', a5: 'Anderes', eigen: 'Wofür denn?', danke: 'Danke!',
           fehlerEmail: 'Bitte prüf deine E-Mail-Adresse.',
           fehlerNetz: 'Hat nicht geklappt. Versuch es noch mal.',
           fehlerLink: 'Der Link gilt nicht mehr. Trag dich einfach noch mal ein.'
@@ -361,11 +365,10 @@
           titel: ': Your trip as a recap — from your friends\' POV.',
           platzhalter: 'Enter your email', senden: 'Join the waitlist',
           unter: 'Waitlist', hinweis: 'By joining you allow us to send you emails about NextRecap.', datenschutz: 'Privacy',
-          mailTitel: 'Almost there.', mailInfo: 'Now tap the link in the email we\'re sending you.',
+          mailTitel: 'Almost there.', mailInfo: 'Just confirm the email in your inbox. Check spam too.',
           dabeiTitel: 'You\'re in.', dabeiInfo: 'We\'ll let you know when NextRecap launches.',
-          frage: 'What\'s coming up?',
-          a1: 'Boys\'/girls\' trip', a2: 'Festival', a3: 'Short trip', a4: 'Party',
-          kopieren: 'Copy link for your group', kopiert: 'Link copied',
+          frage: 'What would you use NextRecap for?',
+          a1: 'Boys\'/girls\' trip', a2: 'Festival', a3: 'Short trip', a4: 'Party', a5: 'Something else', eigen: 'What for?', danke: 'Thanks!',
           fehlerEmail: 'Please check your email address.',
           fehlerNetz: 'That didn\'t work. Please try again.',
           fehlerLink: 'This link no longer works. Just sign up again.'
@@ -412,6 +415,8 @@
         $('email').placeholder = t.platzhalter;
         $('email').setAttribute('aria-label', t.platzhalter);
         $('absenden').setAttribute('aria-label', t.senden);
+        $('eigen-text').placeholder = t.eigen;
+        $('eigen-text').setAttribute('aria-label', t.eigen);
         if (fehlerArt) $('fehler').textContent = t[fehlerArt];
         if (zustand) { $('fertig-titel').textContent = t[zustand + 'Titel']; $('info').textContent = t[zustand + 'Info']; }
       }
@@ -528,41 +533,27 @@
 
       // Freiwillige Frage danach: wird zum Eintrag ergänzt
       var anlaesse = alle('[data-anlass]');
+      function merke(art, text) {
+        sende({ nachtrag: true, email: eingetragen, trip_type: art, trip_text: text }).catch(function () { /* freiwillig */ });
+      }
       anlaesse.forEach(function (el) {
         el.addEventListener('click', function () {
+          var art = el.getAttribute('data-anlass');
           anlaesse.forEach(function (x) { x.setAttribute('aria-pressed', String(x === el)); });
-          sende({ nachtrag: true, email: eingetragen, trip_type: el.getAttribute('data-anlass') }).catch(function () { /* freiwillig */ });
+          $('eigen').hidden = art !== 'anderes';
+          $('danke').hidden = art === 'anderes';
+          merke(art);
+          if (art === 'anderes') $('eigen-text').focus();
         });
       });
-
-      /* ---------- Link kopieren ---------- */
-      // In-App-Browser (TikTok, Instagram) sperren oft die Zwischenablage: Ersatzweg über ein Textfeld
-      function kopiereAlt() {
-        var feld = document.createElement('textarea');
-        feld.value = LINK;
-        feld.setAttribute('readonly', '');
-        feld.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px';
-        document.body.appendChild(feld);
-        feld.select();
-        feld.setSelectionRange(0, LINK.length);
-        var ok = false;
-        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-        document.body.removeChild(feld);
-        return ok;
-      }
-      var kopierUhr;
-      $('kopieren').addEventListener('click', function () {
-        var melde = function (ok) {
-          // Klappt gar nichts, steht der Link zum Abtippen im Knopf
-          $('kopieren').textContent = ok ? TEXTE[sprache].kopiert : 'ntjourney.de/nextrecap';
-          clearTimeout(kopierUhr);
-          kopierUhr = setTimeout(function () { $('kopieren').textContent = TEXTE[sprache].kopieren; }, ok ? 2500 : 9000);
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(LINK).then(function () { melde(true); }, function () { melde(kopiereAlt()); });
-        } else {
-          melde(kopiereAlt());
-        }
+      $('eigen').addEventListener('submit', function (ereignis) {
+        ereignis.preventDefault();
+        var text = $('eigen-text').value.trim();
+        if (!text) { $('eigen-text').focus(); return; }
+        merke('anderes', text);
+        $('eigen-text').blur();
+        $('eigen').hidden = true;
+        $('danke').hidden = false;
       });
     })();
   </script>
