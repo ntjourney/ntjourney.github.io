@@ -5,7 +5,7 @@ import {
   NeutralToneMapping, SRGBColorSpace, DirectionalLight, DoubleSide
 } from 'three';
 
-const WELLEN = `
+export const WELLEN = `
 precision highp float;
 uniform vec2 uGroesse; uniform float uZeit; uniform float uPx; uniform vec4 uSchatten; uniform float uBreite;
 float h12(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -98,11 +98,13 @@ export function starte(leinwand, platz, modellUrl, opt = {}) {
 
   const hg = new Scene(), hgKam = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const u = { uGroesse: { value: new Vector2() }, uZeit: { value: 0 }, uPx: { value: .001 }, uSchatten: { value: new Vector4(0, 0, 1, 1) }, uBreite: { value: 1 } };
-  const hgMat = new ShaderMaterial({ uniforms: u, vertexShader: 'void main(){gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: WELLEN, depthTest: false, depthWrite: false, toneMapped: false });
+  const hgMat = new ShaderMaterial({ uniforms: u, vertexShader: 'void main(){gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: opt.wellen || WELLEN, depthTest: false, depthWrite: false, toneMapped: false });
   const flaeche = new Mesh(new PlaneGeometry(2, 2), hgMat); flaeche.frustumCulled = false; hg.add(flaeche);
 
   const szene = new Scene(), kam = new PerspectiveCamera(24, 1, .1, 50); kam.position.z = 6;
   const logo = new Group(); szene.add(logo);
+  // Begleiter rund ums N (z. B. Becher und Konfetti), im Massstab des N
+  const umfeld = opt.deko ? new Group() : null, deko = umfeld ? opt.deko(umfeld) : null; if (umfeld) szene.add(umfeld);
   szene.environment = studio(renderer);
   const licht = new DirectionalLight('#ffffff', 2.3); licht.position.set(-1.5, 3, 6); szene.add(licht);
 
@@ -163,6 +165,7 @@ export function starte(leinwand, platz, modellUrl, opt = {}) {
     logo.scale.setScalar(b * proPx / 2 * (.82 + .18 * rein));
     const wink = opt.winkel != null ? opt.winkel : .46 + Math.sin(zeit * .55) * .15 + runde + dreh - (1 - rein) * 1.8;
     logo.rotation.set(-.17 + Math.sin(zeit * .43) * .03, wink, 0);
+    if (umfeld) { umfeld.position.set((mx - breite / 2) * proPx, -(my - hoehe / 2) * proPx, 0); umfeld.scale.setScalar(b * proPx / 2); umfeld.visible = !!da; deko(zeit, dt, rein, breite / b); }
     const pr = renderer.getPixelRatio();
     u.uSchatten.value.set((mx + b * .03) * pr, (hoehe - my - b * .13) * pr, b * .56 * pr, b * .36 * pr); u.uBreite.value = da * rein ? Math.max(.34, Math.abs(Math.cos(wink))) : .2;
     if (!da) u.uSchatten.value.set(-9999, -9999, 1, 1);
