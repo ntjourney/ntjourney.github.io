@@ -255,22 +255,21 @@
       font-size: 13px;
     }
 
-    footer button, footer a {
+    footer a {
       display: inline-grid;
       place-items: center;
       min-width: 40px;
       min-height: 44px;
-      padding: 0;
-      border: 0;
-      background: none;
       color: #fff;
       text-decoration: none;
     }
 
-    footer button[aria-pressed="true"] { font-weight: 700; }
-    footer button[aria-pressed="false"] { text-decoration: underline; text-underline-offset: 3px; }
+    /* Sprachwahl: sichtbar ist nur der Name, darueber liegt die Auswahl des Handys */
+    .sprache { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; border-radius: 8px; }
+    .sprache svg { width: 17px; height: 17px; }
+    .sprache select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; color: #0d090b; cursor: pointer; }
+    .sprache:focus-within { outline: 2px solid #fff; outline-offset: 2px; }
     footer nav { display: flex; gap: 18px; }
-    footer > div { margin-left: -9px; }
 
     /* Querformat am Handy */
     @media (max-height: 520px) and (orientation: landscape) {
@@ -342,48 +341,24 @@
 
     <p class="hinweis" id="hinweis" data-t="hinweis">Mit dem Eintragen erlaubst du uns, dir Mails zu NextRecap zu senden.</p>
     <footer>
-      <div role="group" aria-label="Sprache / Language">
-        <button type="button" data-sprache="de" lang="de" aria-pressed="true">DE</button><span aria-hidden="true">/</span><button type="button" data-sprache="en" lang="en" aria-pressed="false">EN</button>
-      </div>
+      <label class="sprache">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg>
+        <span id="sprache-name" aria-hidden="true">Deutsch</span>
+        <select id="sprache" aria-label="Sprache / Language"></select>
+      </label>
       <nav aria-label="Legal">
-        <a data-href="legal" href="/legal.html">Legal Information</a>
+        <a data-href="legal" href="/legal.html" data-t="rechtliches">Rechtliches</a>
         <a data-t="datenschutz" data-href="datenschutz" href="/datenschutz.html#nextrecap">Datenschutz</a>
       </nav>
     </footer>
   </div>
 
+  <script src="/nextrecap/sprachen.js?v=1"></script>
   <script>
     (function () {
       var ZIEL = 'https://next-round-f1d727ea.base44.app/functions/nextrecapWarteliste';
 
-      var TEXTE = {
-        de: {
-          seite: 'NextRecap – Euer Urlaub als Recap',
-          titel: ': Euer Urlaub als Recap – aus der POV eurer Freunde.',
-          platzhalter: 'E-Mail-Adresse eingeben', senden: 'Auf die Warteliste',
-          unter: 'Warteliste', hinweis: 'Mit dem Eintragen erlaubst du uns, dir Mails zu NextRecap zu senden.', datenschutz: 'Datenschutz',
-          mailTitel: 'Fast geschafft.', mailInfo: 'Bestätige noch die Mail in deinem Postfach. Schau auch unter „Werbung“ und im Spam nach.',
-          dabeiTitel: 'Du bist dabei.', dabeiInfo: 'Wir melden uns, sobald NextRecap startet.',
-          frage: 'Wofür würdest du NextRecap nutzen?',
-          a1: 'Jungs-/Mädelsurlaub', a2: 'Festival', a3: 'Kurztrip', a4: 'Party', a5: 'Anderes', eigen: 'Wofür denn?', danke: 'Danke!',
-          fehlerEmail: 'Bitte prüf deine E-Mail-Adresse.',
-          fehlerNetz: 'Hat nicht geklappt. Versuch es noch mal.',
-          fehlerLink: 'Der Link gilt nicht mehr. Trag dich einfach noch mal ein.'
-        },
-        en: {
-          seite: 'NextRecap – Your trip as a recap',
-          titel: ': Your trip as a recap — from your friends\' POV.',
-          platzhalter: 'Enter your email', senden: 'Join the waitlist',
-          unter: 'Waitlist', hinweis: 'By joining you allow us to send you emails about NextRecap.', datenschutz: 'Privacy',
-          mailTitel: 'Almost there.', mailInfo: 'Just confirm the email in your inbox. Check Promotions and spam too.',
-          dabeiTitel: 'You\'re in.', dabeiInfo: 'We\'ll let you know when NextRecap launches.',
-          frage: 'What would you use NextRecap for?',
-          a1: 'Boys\'/girls\' trip', a2: 'Festival', a3: 'Short trip', a4: 'Party', a5: 'Something else', eigen: 'What for?', danke: 'Thanks!',
-          fehlerEmail: 'Please check your email address.',
-          fehlerNetz: 'That didn\'t work. Please try again.',
-          fehlerLink: 'This link no longer works. Just sign up again.'
-        }
-      };
+      var TEXTE = window.NextRecapTexte;
 
       var LINKS = {
         de: { legal: '/legal.html', datenschutz: '/datenschutz.html#nextrecap' },
@@ -420,8 +395,8 @@
         document.documentElement.lang = neu;
         document.title = t.seite;
         alle('[data-t]').forEach(function (el) { el.textContent = t[el.getAttribute('data-t')]; });
-        alle('[data-href]').forEach(function (el) { el.href = LINKS[neu][el.getAttribute('data-href')]; });
-        alle('[data-sprache]').forEach(function (el) { el.setAttribute('aria-pressed', String(el.getAttribute('data-sprache') === neu)); });
+        alle('[data-href]').forEach(function (el) { el.href = (LINKS[neu] || LINKS.en)[el.getAttribute('data-href')]; });
+        $('sprache').value = neu; $('sprache-name').textContent = t.name;
         $('email').placeholder = t.platzhalter;
         $('email').setAttribute('aria-label', t.platzhalter);
         $('absenden').setAttribute('aria-label', t.senden);
@@ -430,16 +405,21 @@
         if (fehlerArt) $('fehler').textContent = t[fehlerArt];
         if (zustand) { $('fertig-titel').textContent = t[zustand + 'Titel']; $('info').textContent = t[zustand + 'Info']; }
       }
-      // ?lang=en im Link, sonst Sprache des Geräts
-      var wunsch = /[?&]lang=(de|en)\b/.exec(location.search);
-      var geraet = String((navigator.languages && navigator.languages[0]) || navigator.language || 'de').toLowerCase();
-      setzeSprache(wunsch ? wunsch[1] : (geraet.indexOf('de') === 0 ? 'de' : 'en'));
+      Object.keys(TEXTE).forEach(function (k) { var o = new Option(TEXTE[k].name, k); o.lang = k; $('sprache').add(o); });
 
-      alle('[data-sprache]').forEach(function (el) {
-        el.addEventListener('click', function () {
-          setzeSprache(el.getAttribute('data-sprache'));
-          try { history.replaceState(null, '', '?lang=' + sprache); } catch (e) { /* egal */ }
-        });
+      // ?lang=fr im Link, sonst die erste Sprache des Browsers, die es hier gibt, sonst Englisch
+      function passend(code) {
+        var k = String(code || '').toLowerCase().split(/[-_]/)[0];
+        if (k === 'no' || k === 'nn') k = 'nb';
+        return Object.prototype.hasOwnProperty.call(TEXTE, k) ? k : '';
+      }
+      var wunsch = /[?&]lang=([a-z]{2})\b/i.exec(location.search);
+      var liste = [wunsch && wunsch[1]].concat(Array.prototype.slice.call(navigator.languages || []), navigator.language);
+      setzeSprache(liste.map(passend).filter(Boolean)[0] || 'en');
+
+      $('sprache').addEventListener('change', function () {
+        setzeSprache($('sprache').value);
+        try { history.replaceState(null, '', '?lang=' + sprache); } catch (e) { /* egal */ }
       });
 
       /* ---------- Eintragen ---------- */
