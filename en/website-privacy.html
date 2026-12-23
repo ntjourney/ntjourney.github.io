@@ -1,32 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-de="/website-datenschutz.html" data-en="/en/website-privacy.html">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,follow">
   <title>Website Privacy Policy – NT Journey</title>
   <link rel="icon" href="/bilder/logo-klein.webp">
-  <link rel="stylesheet" href="/styles.css?v=6">
+  <link rel="stylesheet" href="/styles.css?v=7">
+  <link rel="stylesheet" href="/rahmen.css?v=1">
 </head>
 <body>
   <div class="site">
-    <header class="site-header">
-      <div class="header-inner">
-        <a href="/en/" class="brand">
-          <span class="brand-logo"><img src="/bilder/logo-klein.webp" alt=""></span>
-          <span class="brand-name">NT Journey</span>
-        </a>
-        <a href="/en/" class="header-link">← Back to homepage</a>
-      </div>
+    <header class="kopf">
+      <a class="heim" data-weiter="/legal.html" href="/legal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Legal</span></a>
+      <a href="/" data-weiter="/" class="brand"><span class="brand-logo"><img src="/bilder/logo-klein.webp" alt=""></span><span class="brand-name">NT Journey</span></a>
     </header>
 
     <main class="site-main">
       <section class="section">
         <header class="legal-page-header">
-          <div class="legal-kicker">Privacy</div>
+          <div class="legal-kicker">NT Journey</div>
           <h1 class="legal-title">Privacy Policy</h1>
           <p class="legal-intro">For the website ntjourney.de. Our apps have their own policies.</p>
           <p class="legal-intro">Last updated: December 2026</p>
+          <p class="legal-nur" data-t="nur" data-nur hidden></p>
         </header>
         <article class="legal-content">
 
@@ -72,13 +69,18 @@
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div>© 2026 NextRound GbR</div>
-        <div class="language-switch" role="group" aria-label="Sprache / Language"><a href="/website-datenschutz.html" lang="de">DE</a><span aria-hidden="true">/</span><span aria-current="page">EN</span></div>
-        <nav class="footer-links"><a href="/en/legal.html">Legal Information</a></nav>
+    <footer class="fuss">
+      <div>
+        <label class="sprache">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg>
+          <span class="sprache-name" aria-hidden="true">English</span>
+          <select data-label="wahl" aria-label="Language"></select>
+        </label>
+        <div>© <span class="jahr">2026</span> NextRound GbR</div>
       </div>
+      <a data-weiter="/legal.html" href="/legal.html">Legal Information</a>
     </footer>
   </div>
+  <script src="/sprache.js?v=1"></script>
 </body>
 </html>

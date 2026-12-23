@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-eigen>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -18,8 +18,10 @@
   <link rel="icon" type="image/webp" href="/bilder/logo-klein.webp">
   <link rel="preload" href="/nextrecap/n.bin" as="fetch" crossorigin>
   <link rel="preload" href="/nextround/saira.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/rahmen.css?v=1">
   <style>
     @font-face { font-family: "Saira"; src: url("/nextround/saira.woff2") format("woff2"); font-weight: 900; font-style: italic; font-display: block; }
+    @font-face { font-family: "Saira"; src: url("/nextround/saira-ext.woff2") format("woff2"); font-weight: 900; font-style: italic; font-display: block; unicode-range: U+0100-02BA, U+0218-021B, U+1E00-1E9F; }
     :root { --tinte: #021a33; --schwarz: #0c0c0e; }
     * { box-sizing: border-box; }
     html { height: 100%; background: #0088c8 linear-gradient(#14e9ff 0%, #03cdf0 45%, #0088c8 100%) no-repeat; -webkit-text-size-adjust: 100%; }
@@ -46,7 +48,8 @@
       .blende.fuss { background: linear-gradient(rgba(0, 136, 200, 0), #0088c8); }
     }
 
-    .seite { display: flex; flex-direction: column; align-items: center; min-height: 100vh; min-height: 100svh; padding: env(safe-area-inset-top) 22px max(10px, env(safe-area-inset-bottom)); }
+    .seite { display: flex; flex-direction: column; align-items: center; min-height: 100vh; min-height: 100svh; padding: env(safe-area-inset-top) 22px 0; }
+    .seite > .fuss { width: calc(100% + 44px); margin: 0 -22px; }
     .seite::before { content: ""; flex: 1 0 0; min-height: 66px; }
     .platz { flex: 1000 1 0; width: 100%; max-width: 600px; min-height: 210px; max-height: min(80vw, 470px, 52vh); touch-action: pan-y; cursor: grab; }
     .platz img { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -55,24 +58,12 @@
     h1 { font: italic 900 clamp(46px, 13.6vw, 62px)/1 "Saira", -apple-system, system-ui, sans-serif; letter-spacing: -.015em; margin-bottom: 8px; }
     .unter { margin-bottom: 26px; font-size: 21px; font-weight: 600; line-height: 1.25; }
 
-    /* Oben links zurueck zur Hauptseite mit allen Apps */
-    .heim { position: absolute; z-index: 2; top: calc(env(safe-area-inset-top) + 18px); left: 18px; display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 17px 0 11px; border-radius: 22px; background: #fff; color: var(--schwarz); font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 16px rgba(0, 45, 90, .24); transition: transform .12s ease; }
-    .heim svg { width: 19px; height: 19px; }
-    @media (max-height: 600px) { .heim { top: calc(env(safe-area-inset-top) + 8px); } }
-    .heim:active { transform: scale(.97); }
-
     .laden > *:active { transform: scale(.97); }
 
     .laden { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .laden > * { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; min-height: 92px; padding: 0 4px; border: 0; border-radius: 26px; background: #fff; color: var(--schwarz); font-size: 15px; font-weight: 700; box-shadow: 0 8px 20px rgba(0, 45, 90, .28); transition: transform .12s ease; }
     .laden svg { flex: none; width: 27px; height: 27px; fill: currentColor; }
     .laden .linie { fill: none; stroke: currentColor; stroke-width: 1.9; }
-
-    footer { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 400px; font-size: 14px; font-weight: 600; }
-    footer > * { display: flex; align-items: center; }
-    footer button, footer a { display: inline-grid; place-items: center; min-width: 40px; min-height: 44px; padding: 0; border: 0; background: none; opacity: 1; }
-    footer button[aria-pressed="false"] { text-decoration: underline; text-underline-offset: 4px; }
-    footer button[aria-pressed="true"] { font-weight: 800; }
 
     /* App Store: Pop-up in der Mitte, die Uhr ragt oben heraus */
     dialog { position: fixed; inset: 0; width: min(350px, calc(100vw - 40px)); height: fit-content; margin: auto; padding: 92px 22px 16px; overflow: visible; border: 0; border-radius: 30px; translate: 0 30px; background: rgba(255, 255, 255, .996); color: var(--schwarz); text-align: center; }
@@ -89,7 +80,7 @@
     .zu svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
     @media (prefers-reduced-motion: reduce) { dialog.rein { animation: none; } .uhr .sek { transition: none; } }
 
-    @media (min-width: 800px) { .seite::before { min-height: 66px; } footer { max-width: 760px; } }
+    @media (min-width: 800px) { .seite::before { min-height: 66px; } }
     @media (max-height: 520px) { .platz { min-height: 170px; } }
   </style>
 </head>
@@ -100,7 +91,7 @@
   <div class="rand oben" aria-hidden="true"></div>
   <div class="rand fuss" aria-hidden="true"></div>
 
-  <a class="heim" data-start href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-t="apps">Alle Apps</span></a>
+  <header class="kopf frei"><a class="heim" data-weiter="/" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-t="apps">Alle Apps</span></a></header>
 
   <div class="seite">
     <div class="platz" id="platz" aria-hidden="true"></div>
@@ -117,11 +108,16 @@
       </div>
     </main>
 
-    <footer>
-      <div role="group" aria-label="Sprache / Language">
-        <button type="button" data-sprache="de" lang="de" aria-pressed="true">DE</button><span aria-hidden="true">/</span><button type="button" data-sprache="en" lang="en" aria-pressed="false">EN</button>
+    <footer class="fuss">
+      <div>
+        <label class="sprache">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg>
+          <span class="sprache-name" aria-hidden="true">Deutsch</span>
+          <select data-label="wahl" aria-label="Sprache"></select>
+        </label>
+        <div>© <span class="jahr">2026</span> NextRound GbR</div>
       </div>
-      <a data-legal href="/nextround/legal.html">Legal Information</a>
+      <a data-weiter="/legal.html#nextround" href="/legal.html#nextround">Legal Information</a>
     </footer>
   </div>
 
@@ -134,34 +130,20 @@
       <g class="sek"><path d="M50 60V16" stroke="#ff1fa8" stroke-width="2"/></g>
       <circle cx="50" cy="50" r="3.6" fill="#ff1fa8" stroke="none"/>
     </svg>
-    <button type="button" class="zu" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <button type="button" class="zu" data-label="zu" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     <h2 id="iphone-titel" data-t="iTitel">Apple prüft gerade.</h2>
     <p data-t="iText">Unsere App liegt bei Apple zur Prüfung. Wir hoffen, dass sie bald im App Store ist. Auf der Website könnt ihr schon jetzt spielen.</p>
     <a class="web" href="https://nextround.website/" data-t="iKnopf">Zur Website</a>
   </dialog>
 
+  <script src="/sprache.js?v=1"></script>
   <script>
     (function () {
-      var TEXTE = {
-        de: { apps: 'Alle Apps', seite: 'NextRound. Die Multiplayer-Party-App.', unter: 'Die Multiplayer-Party-App', iTitel: 'Apple prüft gerade.', iText: 'Unsere App liegt bei Apple zur Prüfung. Wir hoffen, dass sie bald im App Store ist. Auf der Website könnt ihr schon jetzt spielen.', iKnopf: 'Zur Website', iZu: 'Schließen' },
-        en: { apps: 'All apps', seite: 'NextRound. The multiplayer party app.', unter: 'The multiplayer party app', iTitel: 'Apple is reviewing.', iText: 'Our app is with Apple for review. We hope it will be in the App Store soon. You can already play on our website.', iKnopf: 'Go to the website', iZu: 'Close' }
-      };
       var $ = function (id) { return document.getElementById(id); };
-      var alle = function (w) { return Array.prototype.slice.call(document.querySelectorAll(w)); };
 
-      function setzeSprache(neu) {
-        document.documentElement.lang = neu;
-        document.title = TEXTE[neu].seite;
-        alle('[data-t]').forEach(function (el) { el.textContent = TEXTE[neu][el.getAttribute('data-t')]; });
-        alle('[data-sprache]').forEach(function (el) { el.setAttribute('aria-pressed', String(el.getAttribute('data-sprache') === neu)); });
-        document.querySelector('.zu').setAttribute('aria-label', TEXTE[neu].iZu);
-        document.querySelector('[data-legal]').href = neu === 'en' ? '/nextround/en/legal.html' : '/nextround/legal.html';
-        document.querySelector('[data-start]').href = neu === 'en' ? '/en/' : '/';
-      }
-      var wunsch = /[?&]lang=(de|en)\b/.exec(location.search);
-      var geraet = String((navigator.languages && navigator.languages[0]) || navigator.language || 'de').toLowerCase();
-      setzeSprache(wunsch ? wunsch[1] : (geraet.indexOf('de') === 0 ? 'de' : 'en'));
-      alle('[data-sprache]').forEach(function (el) { el.addEventListener('click', function () { setzeSprache(el.getAttribute('data-sprache')); }); });
+      NTSprache.start({}, function () {
+        document.title = 'NextRound. ' + document.querySelector('[data-t="unter"]').textContent + '.';
+      });
 
       var fenster = $('iphone'), uhrTakt, sekunden;
       // echte Uhrzeit, der Sekundenzeiger tickt; laeuft nur, solange das Fenster offen ist

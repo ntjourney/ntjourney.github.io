@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-titel>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,8 +7,6 @@
   <title>NT Journey. NextRound und NextRecap.</title>
   <meta name="description" content="Die Apps von NT Journey: NextRound für die Party, NextRecap für danach.">
   <link rel="canonical" href="https://ntjourney.de/">
-  <link rel="alternate" hreflang="de" href="https://ntjourney.de/">
-  <link rel="alternate" hreflang="en" href="https://ntjourney.de/en/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ntjourney.de/">
   <meta property="og:title" content="NT Journey. NextRound und NextRecap.">
@@ -16,27 +14,21 @@
   <meta property="og:image" content="https://ntjourney.de/C109D335-EFBE-4BED-9522-CA814AA267DD.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/webp" href="/bilder/logo-klein.webp">
-  <link rel="stylesheet" href="/styles.css?v=6">
-  <link rel="stylesheet" href="/home.css?v=5">
+  <link rel="stylesheet" href="/styles.css?v=7">
+  <link rel="stylesheet" href="/rahmen.css?v=1">
+  <link rel="stylesheet" href="/home.css?v=6">
 </head>
 <body>
   <div class="site">
-    <header class="site-header">
-      <div class="header-inner">
-        <a href="/" class="brand" aria-label="NT Journey Startseite">
-          <span class="brand-logo"><img src="/bilder/logo-klein.webp" alt=""></span>
-          <span class="brand-name">NT Journey</span>
-        </a>
-      </div>
-    </header>
+    <header class="kopf"><a href="/" data-weiter="/" class="brand"><span class="brand-logo"><img src="/bilder/logo-klein.webp" alt=""></span><span class="brand-name">NT Journey</span></a></header>
 
     <main class="site-main start">
       <div class="section">
         <div class="hero"><img src="/bilder/logo.webp" width="960" height="640" alt=""></div>
-        <h1>Erst die Party. Dann der Recap.</h1>
+        <h1 data-t="spruch">Erst die Party. Dann der Recap.</h1>
 
-        <nav class="apps" aria-label="Unsere Apps">
-          <a class="app" href="/nextround/">
+        <nav class="apps" aria-label="Apps">
+          <a class="app" data-weiter="/nextround/" href="/nextround/">
             <i class="schnipsel" style="top:26%;right:43%;rotate:28deg" aria-hidden="true"></i>
             <i class="schnipsel" style="top:14%;right:60%;rotate:-34deg;background:#fff" aria-hidden="true"></i>
             <i class="schnipsel" style="top:44%;right:52%;rotate:-12deg;background:#04305c" aria-hidden="true"></i>
@@ -44,7 +36,7 @@
             <b translate="no">NextRound</b>
             <span class="pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
-          <a class="app recap-app" href="/nextrecap/">
+          <a class="app recap-app" data-weiter="/nextrecap/" href="/nextrecap/">
             <img class="ding kamera" src="/bilder/kamera.webp" alt="">
             <img class="ding flugzeug" src="/bilder/flugzeug.webp" alt="">
             <b translate="no">NextRecap</b>
@@ -52,20 +44,25 @@
           </a>
         </nav>
 
-        <nav class="netz" aria-label="Folgt uns">
+        <nav class="netz" aria-label="Social Media">
           <a href="https://www.tiktok.com/@nt_journey" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.8 2c.4 2.7 1.9 4.4 4.2 4.6v3.1c-1.5.1-2.8-.4-4.1-1.2v6.2c0 5-5.5 6.5-8.3 4.1-1.8-1.5-2-5.1-.4-6.8 1.1-1.2 2.6-1.7 4.4-1.4v3.1c-.8-.3-1.7.1-2 .7-.4.9.1 1.9 1 2.1 1.3.4 2.4-.6 2.4-1.9V2h2.8Z"/></svg>TikTok</a>
           <a href="https://www.instagram.com/nt_j0urney" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 2.7A5.3 5.3 0 1 1 6.7 12 5.3 5.3 0 0 1 12 6.7Zm0 2A3.3 3.3 0 1 0 15.3 12 3.3 3.3 0 0 0 12 8.7ZM18 5.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>Instagram</a>
         </nav>
       </div>
     </main>
 
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div>© 2026 NextRound GbR</div>
-        <div class="language-switch" role="group" aria-label="Sprache / Language"><span aria-current="page">DE</span><span aria-hidden="true">/</span><a href="/en/" lang="en">EN</a></div>
-        <nav class="footer-links"><a href="/legal.html">Legal Information</a></nav>
+    <footer class="fuss">
+      <div>
+        <label class="sprache">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg>
+          <span class="sprache-name" aria-hidden="true">Deutsch</span>
+          <select data-label="wahl" aria-label="Sprache"></select>
+        </label>
+        <div>© <span class="jahr">2026</span> NextRound GbR</div>
       </div>
+      <a data-weiter="/legal.html" href="/legal.html">Legal Information</a>
     </footer>
   </div>
+  <script src="/sprache.js?v=1"></script>
 </body>
 </html>

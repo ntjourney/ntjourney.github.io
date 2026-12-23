@@ -2,11 +2,12 @@
 
 Website der NextRound GbR. Jeder Push auf `main` ist sofort live.
 
-| Bereich | Seite | Rechtliches |
-| --- | --- | --- |
-| Hauptseite | `/`, `/en/` | `/legal.html`, `/website-datenschutz.html`, `/impressum.html` |
-| NextRound | `/nextround/` | `/nextround/legal.html`, die Texte liegen im Hauptordner |
-| NextRecap | `/nextrecap/` | `/nextrecap/legal.html`, die Texte liegen im selben Ordner |
+- `/` Hauptseite, `/nextround/`, `/nextrecap/`
+- `/legal.html` alle Rechtstexte: Allgemein, NextRound, NextRecap
+- `rahmen.css` und `sprache.js`: Kopf- und Fußzeile sowie Sprachen für jede Seite.
+  Neue Seiten übernehmen denselben Kopf und Fuß. 14 Sprachen, die Rechtstexte
+  selbst gibt es auf Deutsch und Englisch.
+- Texte der Warteliste: `nextrecap/sprachen.js`
 
 Nicht umbenennen: Die NextRound-App und die Stores verlinken fest auf
 `/datenschutz.html`, `/agb.html`, `/nutzungsbedingungen.html`, `/datenloeschung.html`,

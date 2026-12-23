@@ -1,9 +1,7 @@
-/* Alle Texte der Warteliste, eine Sprache je Block. Neue Sprache: Block hier ergaenzen,
+/* Alle Texte der Warteliste, eine Sprache je Block. Neue Sprache: Block hier und in /sprache.js ergaenzen,
    dazu die Mailtexte in der Base44-Funktion nextrecapWarteliste und den Code im Feld lang der Tabelle. */
 window.NextRecapTexte = {
   de: {
-    name: 'Deutsch',
-    apps: 'Alle Apps',
     seite: 'NextRecap – Euer Urlaub als Recap',
     titel: ': Euer Urlaub als Recap – aus der POV eurer Freunde.',
     platzhalter: 'E-Mail-Adresse eingeben',
@@ -20,8 +18,6 @@ window.NextRecapTexte = {
     fehlerLink: 'Der Link gilt nicht mehr. Trag dich einfach noch mal ein.'
   },
   en: {
-    name: 'English',
-    apps: 'All apps',
     seite: 'NextRecap – Your trip as a recap',
     titel: ': Your trip as a recap — from your friends\' POV.',
     platzhalter: 'Enter your email',
@@ -38,8 +34,6 @@ window.NextRecapTexte = {
     fehlerLink: 'This link no longer works. Just sign up again.'
   },
   fr: {
-    name: 'Français',
-    apps: 'Toutes les apps',
     seite: 'NextRecap – Votre voyage en recap',
     titel: ': Votre voyage en recap, du point de vue de vos amis.',
     platzhalter: 'Saisis ton e-mail',
@@ -56,8 +50,6 @@ window.NextRecapTexte = {
     fehlerLink: 'Ce lien n\'est plus valable. Inscris-toi à nouveau.'
   },
   es: {
-    name: 'Español',
-    apps: 'Todas las apps',
     seite: 'NextRecap – Vuestro viaje en un recap',
     titel: ': Vuestro viaje en un recap, desde el punto de vista de tus amigos.',
     platzhalter: 'Escribe tu correo',
@@ -74,8 +66,6 @@ window.NextRecapTexte = {
     fehlerLink: 'Este enlace ya no es válido. Vuelve a apuntarte.'
   },
   it: {
-    name: 'Italiano',
-    apps: 'Tutte le app',
     seite: 'NextRecap – Il vostro viaggio in un recap',
     titel: ': Il vostro viaggio in un recap, dal punto di vista dei tuoi amici.',
     platzhalter: 'Inserisci la tua email',
@@ -92,8 +82,6 @@ window.NextRecapTexte = {
     fehlerLink: 'Questo link non è più valido. Iscriviti di nuovo.'
   },
   pt: {
-    name: 'Português',
-    apps: 'Todas as apps',
     seite: 'NextRecap – A viagem de vocês em um recap',
     titel: ': A viagem de vocês em um recap, do ponto de vista dos seus amigos.',
     platzhalter: 'Digite seu e-mail',
@@ -110,8 +98,6 @@ window.NextRecapTexte = {
     fehlerLink: 'Este link não vale mais. Inscreva-se de novo.'
   },
   nl: {
-    name: 'Nederlands',
-    apps: 'Alle apps',
     seite: 'NextRecap – Jullie trip als recap',
     titel: ': Jullie trip als recap, door de ogen van je vrienden.',
     platzhalter: 'Vul je e-mailadres in',
@@ -128,8 +114,6 @@ window.NextRecapTexte = {
     fehlerLink: 'Deze link werkt niet meer. Schrijf je gewoon opnieuw in.'
   },
   pl: {
-    name: 'Polski',
-    apps: 'Wszystkie aplikacje',
     seite: 'NextRecap – Wasz wyjazd jako recap',
     titel: ': Wasz wyjazd jako recap, oczami znajomych.',
     platzhalter: 'Wpisz swój e-mail',
@@ -146,8 +130,6 @@ window.NextRecapTexte = {
     fehlerLink: 'Ten link już nie działa. Zapisz się jeszcze raz.'
   },
   tr: {
-    name: 'Türkçe',
-    apps: 'Tüm uygulamalar',
     seite: 'NextRecap – Tatilinizin özeti',
     titel: ': Tatilinizin özeti, arkadaşlarının gözünden.',
     platzhalter: 'E-posta adresini gir',
@@ -164,8 +146,6 @@ window.NextRecapTexte = {
     fehlerLink: 'Bu bağlantı artık geçerli değil. Yeniden kaydol.'
   },
   sv: {
-    name: 'Svenska',
-    apps: 'Alla appar',
     seite: 'NextRecap – Er resa som recap',
     titel: ': Er resa som recap, ur dina vänners perspektiv.',
     platzhalter: 'Ange din e-postadress',
@@ -182,8 +162,6 @@ window.NextRecapTexte = {
     fehlerLink: 'Länken gäller inte längre. Skriv upp dig igen.'
   },
   da: {
-    name: 'Dansk',
-    apps: 'Alle apps',
     seite: 'NextRecap – Jeres tur som recap',
     titel: ': Jeres tur som recap, set gennem dine venners øjne.',
     platzhalter: 'Indtast din e-mail',
@@ -200,8 +178,6 @@ window.NextRecapTexte = {
     fehlerLink: 'Linket gælder ikke længere. Skriv dig op igen.'
   },
   nb: {
-    name: 'Norsk',
-    apps: 'Alle apper',
     seite: 'NextRecap – Turen deres som recap',
     titel: ': Turen deres som recap, sett med vennenes øyne.',
     platzhalter: 'Skriv inn e-posten din',
@@ -218,8 +194,6 @@ window.NextRecapTexte = {
     fehlerLink: 'Lenken gjelder ikke lenger. Meld deg på igjen.'
   },
   cs: {
-    name: 'Čeština',
-    apps: 'Všechny aplikace',
     seite: 'NextRecap – Váš výlet jako recap',
     titel: ': Váš výlet jako recap, očima tvých přátel.',
     platzhalter: 'Zadej svůj e-mail',
@@ -236,8 +210,6 @@ window.NextRecapTexte = {
     fehlerLink: 'Odkaz už neplatí. Přihlas se znovu.'
   },
   ro: {
-    name: 'Română',
-    apps: 'Toate aplicațiile',
     seite: 'NextRecap – Excursia voastră ca recap',
     titel: ': Excursia voastră ca recap, prin ochii prietenilor tăi.',
     platzhalter: 'Introdu adresa de e-mail',

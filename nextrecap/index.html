@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-eigen>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -21,6 +21,7 @@
 
   <link rel="preload" href="/nextrecap/name.woff2" as="font" type="font/woff2" crossorigin>
 
+  <link rel="stylesheet" href="/rahmen.css?v=1">
   <style>
     /* Saira, nur die Buchstaben von „NextRecap“ */
     @font-face { font-family: "NextRecap"; src: url("/nextrecap/name.woff2") format("woff2"); font-weight: 900; font-style: italic; font-display: block; }
@@ -92,12 +93,6 @@
       .blende.unten-rand { background: linear-gradient(rgba(179, 44, 107, 0), #b32c6b); }
     }
 
-    /* Oben links zurueck zur Hauptseite mit allen Apps */
-    .heim { position: absolute; z-index: 2; top: calc(env(safe-area-inset-top) + 18px); left: 18px; display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 17px 0 11px; border-radius: 22px; background: #fff; color: var(--schwarz); font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 16px rgba(110, 10, 60, .28); transition: transform .12s ease; }
-    .heim svg { width: 19px; height: 19px; }
-    @media (max-height: 600px) { .heim { top: calc(env(safe-area-inset-top) + 8px); } }
-    .heim:active { transform: scale(.97); }
-
     .unter { width: 100%; text-align: center; margin: -16px 0 18px; font-size: 22px; font-weight: 600; letter-spacing: .01em; }
 
     .seite {
@@ -106,10 +101,12 @@
       min-height: 100svh;
       flex-direction: column;
       align-items: center;
-      padding: env(safe-area-inset-top) 22px max(10px, env(safe-area-inset-bottom));
+      padding: env(safe-area-inset-top) 22px 0;
     }
 
     /* Luft: ein Teil ueber dem N, der Rest unter dem Feld */
+    .seite > .fuss { width: calc(100% + 44px); margin: 0 -22px; }
+
     .seite::before { content: ""; flex: 1 0 0; min-height: 66px; }
 
     /* Platz fuer das 3D-N, so hoch wie das N selbst, mit dem Finger drehbar */
@@ -219,30 +216,6 @@
     .fertig .info { margin-top: 6px; font-size: 17px; text-wrap: balance; }
     .konfetti { position: fixed; z-index: 2; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
-    footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      max-width: 400px;
-      font-size: 13px;
-    }
-
-    footer a {
-      display: inline-grid;
-      place-items: center;
-      min-width: 40px;
-      min-height: 44px;
-      color: #fff;
-      text-decoration: none;
-    }
-
-    /* Sprachwahl: sichtbar ist nur der Name, darueber liegt die Auswahl des Handys */
-    .sprache { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; border-radius: 8px; }
-    .sprache svg { width: 17px; height: 17px; }
-    .sprache select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; color: #0d090b; cursor: pointer; }
-    .sprache:focus-within { outline: 2px solid #fff; outline-offset: 2px; }
-    footer nav { display: flex; gap: 18px; }
 
     /* Querformat am Handy */
     @media (max-height: 520px) and (orientation: landscape) {
@@ -260,11 +233,11 @@
     body.tippt .seite::before { flex: 0 0 auto; min-height: 34px; }
     body.tippt .platz { flex: 1 1 0; min-height: 80px; max-height: 240px; }
     body.tippt .unten { flex: 0 0 auto; padding-bottom: 8px; }
-    body.tippt footer, body.tippt .heim { display: none; }
+    body.tippt .fuss, body.tippt .kopf { display: none; }
     body.tippt .hinweis { display: none; }
-    .hinweis, footer { animation: da .3s ease both; }
+    .hinweis, .fuss { animation: da .3s ease both; }
     @keyframes da { from { opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { .hinweis, footer { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .hinweis, .fuss { animation: none; } }
   </style>
 </head>
 
@@ -273,7 +246,7 @@
   <div class="blende oben" aria-hidden="true"></div><div class="blende unten-rand" aria-hidden="true"></div>
   <div class="rand oben" aria-hidden="true"></div><div class="rand unten-rand" aria-hidden="true"></div>
 
-  <a class="heim" id="heim" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-t="apps">Alle Apps</span></a>
+  <header class="kopf frei"><a class="heim" data-weiter="/" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-t="apps">Alle Apps</span></a></header>
 
   <div class="seite">
     <div class="platz" id="platz" aria-hidden="true"></div>
@@ -299,34 +272,29 @@
       </div>
     </main>
 
-    <p class="hinweis" id="hinweis" data-t="hinweis">Mit dem Eintragen erlaubst du uns, dir Mails zu NextRecap zu senden.</p>
-    <footer>
-      <label class="sprache">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg>
-        <span id="sprache-name" aria-hidden="true">Deutsch</span>
-        <select id="sprache" aria-label="Sprache / Language"></select>
-      </label>
-      <nav aria-label="Legal">
-        <a data-href="legal" href="/nextrecap/legal.html">Legal Information</a>
-        <a data-t="datenschutz" data-href="datenschutz" href="/nextrecap/datenschutz.html#warteliste">Datenschutz</a>
-      </nav>
+    <p class="hinweis" id="hinweis"><span data-t="hinweis">Mit dem Eintragen erlaubst du uns, dir Mails zu NextRecap zu senden.</span> <a data-t="datenschutz" data-de="/nextrecap/datenschutz.html#warteliste" data-en="/nextrecap/en/privacy-policy.html#waitlist" href="/nextrecap/datenschutz.html#warteliste">Datenschutz</a></p>
+    <footer class="fuss">
+      <div>
+        <label class="sprache">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg>
+          <span class="sprache-name" aria-hidden="true">Deutsch</span>
+          <select data-label="wahl" aria-label="Sprache"></select>
+        </label>
+        <div>© <span class="jahr">2026</span> NextRound GbR</div>
+      </div>
+      <a data-weiter="/legal.html#nextrecap" href="/legal.html#nextrecap">Legal Information</a>
     </footer>
   </div>
 
-  <script src="/nextrecap/sprachen.js?v=4"></script>
+  <script src="/sprache.js?v=1"></script>
+  <script src="/nextrecap/sprachen.js?v=5"></script>
   <script>
     (function () {
       var ZIEL = 'https://next-round-f1d727ea.base44.app/functions/nextrecapWarteliste';
 
       var TEXTE = window.NextRecapTexte;
 
-      var LINKS = {
-        de: { legal: '/nextrecap/legal.html', datenschutz: '/nextrecap/datenschutz.html#warteliste' },
-        en: { legal: '/nextrecap/en/legal.html', datenschutz: '/nextrecap/en/privacy-policy.html#waitlist' }
-      };
-
       var $ = function (id) { return document.getElementById(id); };
-      var alle = function (wahl) { return Array.prototype.slice.call(document.querySelectorAll(wahl)); };
       var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var sprache = 'de', fehlerArt = '', laeuft = false, zustand = '', szene = null;
 
@@ -349,36 +317,18 @@
       document.head.appendChild(skript);
 
       /* ---------- Sprache ---------- */
-      function setzeSprache(neu) {
-        sprache = neu;
-        var t = TEXTE[neu];
-        document.documentElement.lang = neu;
-        document.title = t.seite;
-        alle('[data-t]').forEach(function (el) { el.textContent = t[el.getAttribute('data-t')]; });
-        alle('[data-href]').forEach(function (el) { el.href = (LINKS[neu] || LINKS.en)[el.getAttribute('data-href')]; });
-        $('heim').href = neu === 'de' ? '/' : '/en/';
-        $('sprache').value = neu; $('sprache-name').textContent = t.name;
+      function texteSetzen() {
+        var t = TEXTE[sprache];
         $('email').placeholder = t.platzhalter;
         $('email').setAttribute('aria-label', t.platzhalter);
         $('absenden').setAttribute('aria-label', t.senden);
         if (fehlerArt) $('fehler').textContent = t[fehlerArt];
         if (zustand) { $('fertig-titel').textContent = t[zustand + 'Titel']; $('info').textContent = t[zustand + 'Info']; }
       }
-      Object.keys(TEXTE).forEach(function (k) { var o = new Option(TEXTE[k].name, k); o.lang = k; $('sprache').add(o); });
-
-      // ?lang=fr im Link, sonst die erste Sprache des Browsers, die es hier gibt, sonst Englisch
-      function passend(code) {
-        var k = String(code || '').toLowerCase().split(/[-_]/)[0];
-        if (k === 'no' || k === 'nn') k = 'nb';
-        return Object.prototype.hasOwnProperty.call(TEXTE, k) ? k : '';
-      }
-      var wunsch = /[?&]lang=([a-z]{2})\b/i.exec(location.search);
-      var liste = [wunsch && wunsch[1]].concat(Array.prototype.slice.call(navigator.languages || []), navigator.language);
-      setzeSprache(liste.map(passend).filter(Boolean)[0] || 'en');
-
-      $('sprache').addEventListener('change', function () {
-        setzeSprache($('sprache').value);
-        try { history.replaceState(null, '', '?lang=' + sprache); } catch (e) { /* egal */ }
+      NTSprache.start(TEXTE, function (neu) {
+        sprache = neu;
+        document.title = TEXTE[neu].seite;
+        texteSetzen();
       });
 
       /* ---------- Eintragen ---------- */
@@ -480,7 +430,7 @@
       // 'mail' = Bestätigungsmail ist unterwegs, 'dabei' = bestätigt
       function zeigeFertig(art) {
         zustand = art;
-        setzeSprache(sprache);
+        texteSetzen();
         $('formular').hidden = $('hinweis').hidden = true;
         $('fertig').hidden = false;
         $('fertig-titel').focus({ preventScroll: true });

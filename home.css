@@ -134,7 +134,7 @@ html { background: #edf5f6; }
 @media (max-width: 680px) {
   .start .section { padding: 26px 16px 24px; }
   .hero { height: clamp(150px, 25svh, 220px); }
-  .apps { grid-template-columns: 1fr; gap: 32px; margin-top: 38px; }
+  .apps { grid-template-columns: 1fr; gap: 32px; margin-top: 50px; }
   .app { min-height: 128px; padding: 16px 16px 16px 20px; border-radius: 26px; }
   .app b { font-size: clamp(34px, 10.4vw, 44px); }
   .becher { top: -40px; right: 16px; width: 92px; }
