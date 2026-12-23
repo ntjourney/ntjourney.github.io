@@ -92,6 +92,12 @@
       .blende.unten-rand { background: linear-gradient(rgba(179, 44, 107, 0), #b32c6b); }
     }
 
+    /* Oben links zurueck zur Hauptseite mit allen Apps */
+    .heim { position: absolute; z-index: 2; top: calc(env(safe-area-inset-top) + 18px); left: 18px; display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 17px 0 11px; border-radius: 22px; background: #fff; color: var(--schwarz); font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 16px rgba(110, 10, 60, .28); transition: transform .12s ease; }
+    .heim svg { width: 19px; height: 19px; }
+    @media (max-height: 600px) { .heim { top: calc(env(safe-area-inset-top) + 8px); } }
+    .heim:active { transform: scale(.97); }
+
     .unter { width: 100%; text-align: center; margin: -16px 0 18px; font-size: 22px; font-weight: 600; letter-spacing: .01em; }
 
     .seite {
@@ -104,7 +110,7 @@
     }
 
     /* Luft: ein Teil ueber dem N, der Rest unter dem Feld */
-    .seite::before { content: ""; flex: 1 0 0; min-height: 24px; }
+    .seite::before { content: ""; flex: 1 0 0; min-height: 66px; }
 
     /* Platz fuer das 3D-N, so hoch wie das N selbst, mit dem Finger drehbar */
     .platz {
@@ -254,7 +260,7 @@
     body.tippt .seite::before { flex: 0 0 auto; min-height: 34px; }
     body.tippt .platz { flex: 1 1 0; min-height: 80px; max-height: 240px; }
     body.tippt .unten { flex: 0 0 auto; padding-bottom: 8px; }
-    body.tippt footer { display: none; }
+    body.tippt footer, body.tippt .heim { display: none; }
     body.tippt .hinweis { display: none; }
     .hinweis, footer { animation: da .3s ease both; }
     @keyframes da { from { opacity: 0; } }
@@ -266,6 +272,8 @@
   <canvas id="szene" aria-hidden="true"></canvas>
   <div class="blende oben" aria-hidden="true"></div><div class="blende unten-rand" aria-hidden="true"></div>
   <div class="rand oben" aria-hidden="true"></div><div class="rand unten-rand" aria-hidden="true"></div>
+
+  <a class="heim" id="heim" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-t="apps">Alle Apps</span></a>
 
   <div class="seite">
     <div class="platz" id="platz" aria-hidden="true"></div>
@@ -305,7 +313,7 @@
     </footer>
   </div>
 
-  <script src="/nextrecap/sprachen.js?v=3"></script>
+  <script src="/nextrecap/sprachen.js?v=4"></script>
   <script>
     (function () {
       var ZIEL = 'https://next-round-f1d727ea.base44.app/functions/nextrecapWarteliste';
@@ -348,6 +356,7 @@
         document.title = t.seite;
         alle('[data-t]').forEach(function (el) { el.textContent = t[el.getAttribute('data-t')]; });
         alle('[data-href]').forEach(function (el) { el.href = (LINKS[neu] || LINKS.en)[el.getAttribute('data-href')]; });
+        $('heim').href = neu === 'de' ? '/' : '/en/';
         $('sprache').value = neu; $('sprache-name').textContent = t.name;
         $('email').placeholder = t.platzhalter;
         $('email').setAttribute('aria-label', t.platzhalter);

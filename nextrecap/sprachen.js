@@ -3,6 +3,7 @@
 window.NextRecapTexte = {
   de: {
     name: 'Deutsch',
+    apps: 'Alle Apps',
     seite: 'NextRecap – Euer Urlaub als Recap',
     titel: ': Euer Urlaub als Recap – aus der POV eurer Freunde.',
     platzhalter: 'E-Mail-Adresse eingeben',
@@ -20,6 +21,7 @@ window.NextRecapTexte = {
   },
   en: {
     name: 'English',
+    apps: 'All apps',
     seite: 'NextRecap – Your trip as a recap',
     titel: ': Your trip as a recap — from your friends\' POV.',
     platzhalter: 'Enter your email',
@@ -37,6 +39,7 @@ window.NextRecapTexte = {
   },
   fr: {
     name: 'Français',
+    apps: 'Toutes les apps',
     seite: 'NextRecap – Votre voyage en recap',
     titel: ': Votre voyage en recap, du point de vue de vos amis.',
     platzhalter: 'Saisis ton e-mail',
@@ -54,6 +57,7 @@ window.NextRecapTexte = {
   },
   es: {
     name: 'Español',
+    apps: 'Todas las apps',
     seite: 'NextRecap – Vuestro viaje en un recap',
     titel: ': Vuestro viaje en un recap, desde el punto de vista de tus amigos.',
     platzhalter: 'Escribe tu correo',
@@ -71,6 +75,7 @@ window.NextRecapTexte = {
   },
   it: {
     name: 'Italiano',
+    apps: 'Tutte le app',
     seite: 'NextRecap – Il vostro viaggio in un recap',
     titel: ': Il vostro viaggio in un recap, dal punto di vista dei tuoi amici.',
     platzhalter: 'Inserisci la tua email',
@@ -88,6 +93,7 @@ window.NextRecapTexte = {
   },
   pt: {
     name: 'Português',
+    apps: 'Todas as apps',
     seite: 'NextRecap – A viagem de vocês em um recap',
     titel: ': A viagem de vocês em um recap, do ponto de vista dos seus amigos.',
     platzhalter: 'Digite seu e-mail',
@@ -105,6 +111,7 @@ window.NextRecapTexte = {
   },
   nl: {
     name: 'Nederlands',
+    apps: 'Alle apps',
     seite: 'NextRecap – Jullie trip als recap',
     titel: ': Jullie trip als recap, door de ogen van je vrienden.',
     platzhalter: 'Vul je e-mailadres in',
@@ -122,6 +129,7 @@ window.NextRecapTexte = {
   },
   pl: {
     name: 'Polski',
+    apps: 'Wszystkie aplikacje',
     seite: 'NextRecap – Wasz wyjazd jako recap',
     titel: ': Wasz wyjazd jako recap, oczami znajomych.',
     platzhalter: 'Wpisz swój e-mail',
@@ -139,6 +147,7 @@ window.NextRecapTexte = {
   },
   tr: {
     name: 'Türkçe',
+    apps: 'Tüm uygulamalar',
     seite: 'NextRecap – Tatilinizin özeti',
     titel: ': Tatilinizin özeti, arkadaşlarının gözünden.',
     platzhalter: 'E-posta adresini gir',
@@ -156,6 +165,7 @@ window.NextRecapTexte = {
   },
   sv: {
     name: 'Svenska',
+    apps: 'Alla appar',
     seite: 'NextRecap – Er resa som recap',
     titel: ': Er resa som recap, ur dina vänners perspektiv.',
     platzhalter: 'Ange din e-postadress',
@@ -173,6 +183,7 @@ window.NextRecapTexte = {
   },
   da: {
     name: 'Dansk',
+    apps: 'Alle apps',
     seite: 'NextRecap – Jeres tur som recap',
     titel: ': Jeres tur som recap, set gennem dine venners øjne.',
     platzhalter: 'Indtast din e-mail',
@@ -190,6 +201,7 @@ window.NextRecapTexte = {
   },
   nb: {
     name: 'Norsk',
+    apps: 'Alle apper',
     seite: 'NextRecap – Turen deres som recap',
     titel: ': Turen deres som recap, sett med vennenes øyne.',
     platzhalter: 'Skriv inn e-posten din',
@@ -207,6 +219,7 @@ window.NextRecapTexte = {
   },
   cs: {
     name: 'Čeština',
+    apps: 'Všechny aplikace',
     seite: 'NextRecap – Váš výlet jako recap',
     titel: ': Váš výlet jako recap, očima tvých přátel.',
     platzhalter: 'Zadej svůj e-mail',
@@ -224,6 +237,7 @@ window.NextRecapTexte = {
   },
   ro: {
     name: 'Română',
+    apps: 'Toate aplicațiile',
     seite: 'NextRecap – Excursia voastră ca recap',
     titel: ': Excursia voastră ca recap, prin ochii prietenilor tăi.',
     platzhalter: 'Introdu adresa de e-mail',
