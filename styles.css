@@ -388,7 +388,7 @@ a {
   margin-top: 34px;
 }
 
-.legal-hub-grid + .legal-hub-heading { margin-top: 44px; }
+.legal-hub-grid + .legal-hub-heading { margin-top: 48px; }
 
 .legal-hub-heading {
   margin: 34px 0 -16px;
@@ -396,11 +396,12 @@ a {
   font-size: 22px;
   font-weight: 600;
   letter-spacing: -.04em;
+  scroll-margin-top: 24px;
 }
 
 .legal-hub-card {
   display: flex;
-  min-height: 116px;
+  min-height: 96px;
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
@@ -417,6 +418,10 @@ a {
   text-decoration: none;
   transition: transform .18s ease, box-shadow .18s ease;
 }
+
+.legal-hub-all { margin: 28px 0 0; }
+
+.legal-hub-all a { color: var(--black); font-weight: 600; text-underline-offset: 4px; }
 
 .legal-hub-card:hover {
   box-shadow: 0 10px 22px rgba(0, 0, 0, .12);
