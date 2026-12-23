@@ -1,4 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+/* Schriften liegen hier auf dem Server, es geht nichts an Google */
+@font-face { font-family: "Space Grotesk"; src: url("/schrift/space-grotesk-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("/schrift/space-grotesk-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("/schrift/space-grotesk-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("/schrift/space-grotesk-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("/schrift/dm-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("/schrift/dm-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 
 :root {
   --cyan: #66dce8;
@@ -285,7 +291,7 @@ a {
   border-top: 1px solid var(--line-strong);
   color: rgba(23, 25, 28, .70);
   font-family: "DM Mono", monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .02em;
 }
 
@@ -372,4 +378,113 @@ a {
   .footer-links {
     gap: 10px;
   }
+}
+
+/* ---------- Uebersicht der rechtlichen Seiten ---------- */
+.legal-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.legal-hub-grid + .legal-hub-heading { margin-top: 44px; }
+
+.legal-hub-heading {
+  margin: 34px 0 -16px;
+  color: var(--black);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -.04em;
+}
+
+.legal-hub-card {
+  display: flex;
+  min-height: 116px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid rgba(5, 5, 5, .12);
+  border-radius: 22px;
+  background: #fff;
+  color: #050505;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .07);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.1;
+  text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.legal-hub-card:hover {
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .12);
+  transform: translateY(-3px);
+}
+
+.legal-hub-card span[aria-hidden] {
+  color: var(--cyan-deep);
+  font-weight: 500;
+  transition: transform .18s ease;
+}
+
+.legal-hub-card:hover span[aria-hidden] { transform: translateX(4px); }
+
+.legal-hub-card.nextround,
+.legal-hub-card.nextrecap {
+  border: 0;
+  background: #06c5ec url("/bilder/wellen-nextround.webp") center / cover;
+  color: #021a33;
+}
+
+.legal-hub-card.nextrecap {
+  background: #f7246f url("/bilder/wellen-nextrecap.webp") center / cover;
+  color: #fff;
+}
+
+.legal-hub-card.nextround span[aria-hidden],
+.legal-hub-card.nextrecap span[aria-hidden] { color: inherit; }
+
+/* Sprachwahl unten */
+.language-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.language-switch a { padding: 8px 2px; color: rgba(5, 5, 5, .62); text-decoration: none; }
+.language-switch a:hover { color: #050505; text-decoration: underline; }
+.language-switch [aria-current] { color: #050505; font-weight: 500; }
+
+/* ---------- NextRecap: gleiche Seiten in Orange und Pink ---------- */
+.recap {
+  --cyan: #ff7a5c;
+  --cyan-deep: #c4146c;
+  --cyan-soft: rgba(247, 36, 111, .16);
+  background:
+    radial-gradient(circle at 8% 0%, rgba(254, 124, 80, .30), transparent 32rem),
+    radial-gradient(circle at 96% 28%, rgba(247, 36, 111, .17), transparent 29rem),
+    linear-gradient(145deg, #fffdfc 0%, #fdf0ee 100%);
+}
+
+.recap .site::before { background: rgba(247, 36, 111, .10); }
+.recap .legal-content h2::before { box-shadow: 0 0 12px rgba(255, 122, 92, .8); }
+.recap .legal-content a { text-decoration-color: rgba(196, 20, 108, .38); }
+
+/* NextRound: etwas kraeftigeres Tuerkis, wie in der App */
+.round {
+  background:
+    radial-gradient(circle at 8% 0%, rgba(20, 233, 255, .42), transparent 32rem),
+    radial-gradient(circle at 96% 28%, rgba(0, 136, 200, .20), transparent 29rem),
+    linear-gradient(145deg, #f7feff 0%, #e6f5fb 100%);
+}
+
+@media (max-width: 640px) {
+  .legal-hub-grid { grid-template-columns: 1fr; gap: 11px; margin-top: 28px; }
+  .legal-hub-card { min-height: 84px; padding: 19px; border-radius: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
 }
