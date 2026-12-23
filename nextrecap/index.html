@@ -229,14 +229,21 @@
       font-size: 16px;
       font-weight: 600;
       line-height: 1.15;
-      transition: background-color .2s, color .2s, transform .12s;
+      transition: opacity .2s, box-shadow .2s, transform .12s;
     }
 
-    .wahl button { background: rgba(60, 0, 32, .34); color: #fff; }
-    .wahl button[aria-pressed="true"] { background: #fff; color: var(--schwarz); }
+    /* Jeder Anlass hat seine eigene Farbe, die Auswahl bekommt einen weissen Ring */
+    .wahl button { background: #fff; color: var(--schwarz); }
+    .wahl button[data-anlass="jungs_maedelsurlaub"] { background: #4be3d3; }
+    .wahl button[data-anlass="festival"] { background: #6d32e0; color: #fff; }
+    .wahl button[data-anlass="kurztrip"] { background: #1f5fe6; color: #fff; }
+    .wahl button[data-anlass="party"] { background: #ffd23f; }
+    .wahl button[aria-pressed="true"] { box-shadow: 0 0 0 3px #f0326c, 0 0 0 6px #fff; }
+    .wahl:has([aria-pressed="true"]) button[aria-pressed="false"] { opacity: .65; }
     .wahl button:active { transform: scale(.97); }
     .wahl button[data-anlass="anderes"] { grid-column: 1 / -1; }
     #eigen { text-align: left; }
+    .konfetti { position: fixed; z-index: 2; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     #eigen[hidden] { display: none; }
 
     footer {
@@ -355,7 +362,7 @@
           titel: ': Euer Urlaub als Recap – aus der POV eurer Freunde.',
           platzhalter: 'E-Mail-Adresse eingeben', senden: 'Auf die Warteliste',
           unter: 'Warteliste', hinweis: 'Mit dem Eintragen erlaubst du uns, dir Mails zu NextRecap zu senden.', datenschutz: 'Datenschutz',
-          mailTitel: 'Fast geschafft.', mailInfo: 'Bestätige noch die Mail in deinem Postfach. Schau auch im Spam nach.',
+          mailTitel: 'Fast geschafft.', mailInfo: 'Bestätige noch die Mail in deinem Postfach. Schau auch unter „Werbung“ und im Spam nach.',
           dabeiTitel: 'Du bist dabei.', dabeiInfo: 'Wir melden uns, sobald NextRecap startet.',
           frage: 'Wofür würdest du NextRecap nutzen?',
           a1: 'Jungs-/Mädelsurlaub', a2: 'Festival', a3: 'Kurztrip', a4: 'Party', a5: 'Anderes', eigen: 'Wofür denn?', danke: 'Danke!',
@@ -368,7 +375,7 @@
           titel: ': Your trip as a recap — from your friends\' POV.',
           platzhalter: 'Enter your email', senden: 'Join the waitlist',
           unter: 'Waitlist', hinweis: 'By joining you allow us to send you emails about NextRecap.', datenschutz: 'Privacy',
-          mailTitel: 'Almost there.', mailInfo: 'Just confirm the email in your inbox. Check spam too.',
+          mailTitel: 'Almost there.', mailInfo: 'Just confirm the email in your inbox. Check Promotions and spam too.',
           dabeiTitel: 'You\'re in.', dabeiInfo: 'We\'ll let you know when NextRecap launches.',
           frage: 'What would you use NextRecap for?',
           a1: 'Boys\'/girls\' trip', a2: 'Festival', a3: 'Short trip', a4: 'Party', a5: 'Something else', eigen: 'What for?', danke: 'Thanks!',
@@ -543,13 +550,52 @@
         if (szene) szene.drehe();
       }
 
+      /* ---------- Konfetti bei „Du bist dabei“: einmal, rund drei Sekunden ---------- */
+      function konfetti() {
+        if (ruhig) return;
+        var flaeche = document.createElement('canvas'), stift = flaeche.getContext('2d');
+        if (!stift) return;
+        flaeche.className = 'konfetti'; flaeche.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(flaeche);
+        var b = flaeche.clientWidth, h = flaeche.clientHeight, dichte = Math.min(window.devicePixelRatio || 1, 2);
+        flaeche.width = b * dichte; flaeche.height = h * dichte; stift.scale(dichte, dichte);
+        var farben = ['#ffffff', '#4be3d3', '#ffd23f', '#6d32e0', '#1f5fe6'], teile = [], kraft = Math.sqrt(h / 800);
+        for (var i = 0; i < 130; i++) {
+          var links = i % 2 === 0, winkel = (links ? -1 : 1) * (.1 + Math.random() * .62), tempo = (620 + Math.random() * 720) * kraft;
+          teile.push({
+            x: links ? -8 : b + 8, y: h * .72, vx: -Math.sin(winkel) * tempo * Math.min(1, b / 620 + .25), vy: -Math.cos(winkel) * tempo,
+            start: Math.random() * .22, breit: 6 + Math.random() * 5, hoch: 9 + Math.random() * 7, farbe: farben[i % farben.length],
+            dreh: Math.random() * 6.3, drehTempo: (Math.random() - .5) * 11, kipp: Math.random() * 6.3, kippTempo: 5 + Math.random() * 7
+          });
+        }
+        var beginn = 0, vorher = 0;
+        function bild(jetzt) {
+          if (!beginn) beginn = vorher = jetzt;
+          var zeit = (jetzt - beginn) / 1000, dt = Math.min((jetzt - vorher) / 1000, .04);
+          vorher = jetzt;
+          stift.clearRect(0, 0, b, h);
+          teile.forEach(function (t) {
+            if (zeit < t.start) return;
+            t.vx *= 1 - .9 * dt; t.vy = Math.min(t.vy + 900 * dt, 330);
+            t.x += t.vx * dt; t.y += t.vy * dt; t.dreh += t.drehTempo * dt; t.kipp += t.kippTempo * dt;
+            stift.save();
+            stift.globalAlpha = Math.max(0, Math.min(1, (3.6 - zeit) / .8));
+            stift.translate(t.x, t.y); stift.rotate(t.dreh); stift.scale(1, Math.cos(t.kipp));
+            stift.fillStyle = t.farbe; stift.fillRect(-t.breit / 2, -t.hoch / 2, t.breit, t.hoch);
+            stift.restore();
+          });
+          if (zeit < 3.6) requestAnimationFrame(bild); else flaeche.remove();
+        }
+        requestAnimationFrame(bild);
+      }
+
       // Aus der Bestätigungsmail: /nextrecap/?ok=<Schlüssel>
       var schluessel = /[?&]ok=([0-9a-f-]{36})\b/.exec(location.search);
       if (schluessel) {
         $('formular').classList.add('laedt');
         laeuft = true;
         sende({ bestaetigen: schluessel[1] }).then(function (d) {
-          if (d && d.ok) zeigeFertig('dabei', false);
+          if (d && d.ok) { zeigeFertig('dabei', false); konfetti(); }
           else zeigeFehler(d && d.grund === 'link' ? 'fehlerLink' : 'fehlerNetz');
           if (d && (d.ok || d.grund === 'link')) { try { history.replaceState(null, '', '?lang=' + sprache); } catch (e) { /* egal */ } }
         }).catch(function () { zeigeFehler('fehlerNetz'); }).then(function () {
