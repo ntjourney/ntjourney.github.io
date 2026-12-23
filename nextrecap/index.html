@@ -47,7 +47,7 @@
 
     button, input { font: inherit; color: inherit; }
     button { cursor: pointer; }
-    h1, h2, p, fieldset { margin: 0; padding: 0; }
+    h1, h2, p { margin: 0; padding: 0; }
     a { color: inherit; text-underline-offset: 3px; }
     [hidden] { display: none !important; }
     :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
@@ -211,40 +211,7 @@
     .fertig { text-align: center; }
     .fertig h2 { font-size: 30px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; outline: 0; }
     .fertig .info { margin-top: 6px; font-size: 17px; text-wrap: balance; }
-    .fertig fieldset { border: 0; min-width: 0; }
-    .fertig legend { width: 100%; padding: 14px 0 0; font-size: 17px; font-weight: 600; }
-
-    .wahl {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin: 12px 0 8px;
-    }
-
-    .wahl button {
-      min-height: 52px;
-      padding: 8px 12px;
-      border: 0;
-      border-radius: 26px;
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 1.15;
-      transition: opacity .2s, box-shadow .2s, transform .12s;
-    }
-
-    /* Jeder Anlass hat seine eigene Farbe, die Auswahl bekommt einen weissen Ring */
-    .wahl button { background: #fff; color: var(--schwarz); }
-    .wahl button[data-anlass="jungs_maedelsurlaub"] { background: #4be3d3; }
-    .wahl button[data-anlass="festival"] { background: #6d32e0; color: #fff; }
-    .wahl button[data-anlass="kurztrip"] { background: #1f5fe6; color: #fff; }
-    .wahl button[data-anlass="party"] { background: #ffd23f; }
-    .wahl button[aria-pressed="true"] { box-shadow: 0 0 0 3px #f0326c, 0 0 0 6px #fff; }
-    .wahl:has([aria-pressed="true"]) button[aria-pressed="false"] { opacity: .65; }
-    .wahl button:active { transform: scale(.97); }
-    .wahl button[data-anlass="anderes"] { grid-column: 1 / -1; }
-    #eigen { text-align: left; }
     .konfetti { position: fixed; z-index: 2; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    #eigen[hidden] { display: none; }
 
     footer {
       display: flex;
@@ -321,21 +288,6 @@
       <div class="fertig" id="fertig" hidden>
         <h2 id="fertig-titel" tabindex="-1"></h2>
         <p class="info" id="info"></p>
-        <fieldset id="frage">
-          <legend data-t="frage">Was steht bei euch an?</legend>
-          <div class="wahl">
-            <button type="button" data-anlass="jungs_maedelsurlaub" data-t="a1" aria-pressed="false">Jungs-/Mädelsurlaub</button>
-            <button type="button" data-anlass="festival" data-t="a2" aria-pressed="false">Festival</button>
-            <button type="button" data-anlass="kurztrip" data-t="a3" aria-pressed="false">Kurztrip</button>
-            <button type="button" data-anlass="party" data-t="a4" aria-pressed="false">Party</button>
-            <button type="button" data-anlass="anderes" data-t="a5" aria-pressed="false">Anderes</button>
-          </div>
-          <form class="zeile" id="eigen" novalidate hidden>
-            <input id="eigen-text" type="text" maxlength="100" enterkeyhint="send" autocomplete="off" placeholder="Wofür denn?" aria-label="Wofür denn?">
-            <button class="pfeil" type="submit" aria-label="OK"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          </form>
-          <p class="info" id="danke" role="status" data-t="danke" hidden>Danke!</p>
-        </fieldset>
       </div>
     </main>
 
@@ -353,7 +305,7 @@
     </footer>
   </div>
 
-  <script src="/nextrecap/sprachen.js?v=2"></script>
+  <script src="/nextrecap/sprachen.js?v=3"></script>
   <script>
     (function () {
       var ZIEL = 'https://next-round-f1d727ea.base44.app/functions/nextrecapWarteliste';
@@ -368,7 +320,7 @@
       var $ = function (id) { return document.getElementById(id); };
       var alle = function (wahl) { return Array.prototype.slice.call(document.querySelectorAll(wahl)); };
       var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var sprache = 'de', fehlerArt = '', laeuft = false, eingetragen = '', zustand = '', szene = null;
+      var sprache = 'de', fehlerArt = '', laeuft = false, zustand = '', szene = null;
 
       /* ---------- Hintergrund und 3D-N ---------- */
       function ersatzbild() {
@@ -400,8 +352,6 @@
         $('email').placeholder = t.platzhalter;
         $('email').setAttribute('aria-label', t.platzhalter);
         $('absenden').setAttribute('aria-label', t.senden);
-        $('eigen-text').placeholder = t.eigen;
-        $('eigen-text').setAttribute('aria-label', t.eigen);
         if (fehlerArt) $('fehler').textContent = t[fehlerArt];
         if (zustand) { $('fertig-titel').textContent = t[zustand + 'Titel']; $('info').textContent = t[zustand + 'Info']; }
       }
@@ -510,9 +460,8 @@
         $('formular').classList.add('laedt');
         sende({ email: email, lang: sprache, website: $('website').value }).then(function (d) {
           if (!d || !d.ok) { zeigeFehler(d && d.grund === 'email' ? 'fehlerEmail' : 'fehlerNetz'); return; }
-          eingetragen = email;
           $('email').blur();
-          zeigeFertig(d.mail ? 'mail' : 'dabei', true);
+          zeigeFertig(d.mail ? 'mail' : 'dabei');
         }).catch(function () { zeigeFehler('fehlerNetz'); }).then(function () {
           laeuft = false;
           $('formular').classList.remove('laedt');
@@ -520,10 +469,9 @@
       });
 
       // 'mail' = Bestätigungsmail ist unterwegs, 'dabei' = bestätigt
-      function zeigeFertig(art, mitFrage) {
+      function zeigeFertig(art) {
         zustand = art;
         setzeSprache(sprache);
-        $('frage').hidden = !mitFrage;
         $('formular').hidden = $('hinweis').hidden = true;
         $('fertig').hidden = false;
         $('fertig-titel').focus({ preventScroll: true });
@@ -575,7 +523,7 @@
         $('formular').classList.add('laedt');
         laeuft = true;
         sende({ bestaetigen: schluessel[1] }).then(function (d) {
-          if (d && d.ok) { zeigeFertig('dabei', false); konfetti(); }
+          if (d && d.ok) { zeigeFertig('dabei'); konfetti(); }
           else zeigeFehler(d && d.grund === 'link' ? 'fehlerLink' : 'fehlerNetz');
           if (d && (d.ok || d.grund === 'link')) { try { history.replaceState(null, '', '?lang=' + sprache); } catch (e) { /* egal */ } }
         }).catch(function () { zeigeFehler('fehlerNetz'); }).then(function () {
@@ -583,31 +531,6 @@
           $('formular').classList.remove('laedt');
         });
       }
-
-      // Freiwillige Frage danach: wird zum Eintrag ergänzt
-      var anlaesse = alle('[data-anlass]');
-      function merke(art, text) {
-        sende({ nachtrag: true, email: eingetragen, trip_type: art, trip_text: text }).catch(function () { /* freiwillig */ });
-      }
-      anlaesse.forEach(function (el) {
-        el.addEventListener('click', function () {
-          var art = el.getAttribute('data-anlass');
-          anlaesse.forEach(function (x) { x.setAttribute('aria-pressed', String(x === el)); });
-          $('eigen').hidden = art !== 'anderes';
-          $('danke').hidden = art === 'anderes';
-          merke(art);
-          if (art === 'anderes') $('eigen-text').focus();
-        });
-      });
-      $('eigen').addEventListener('submit', function (ereignis) {
-        ereignis.preventDefault();
-        var text = $('eigen-text').value.trim();
-        if (!text) { $('eigen-text').focus(); return; }
-        merke('anderes', text);
-        $('eigen-text').blur();
-        $('eigen').hidden = true;
-        $('danke').hidden = false;
-      });
     })();
   </script>
 </body>
