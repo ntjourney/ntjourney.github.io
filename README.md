@@ -8,6 +8,9 @@ Website der NextRound GbR. Jeder Push auf `main` ist sofort live.
   Neue Seiten übernehmen denselben Kopf und Fuß. 14 Sprachen, die Rechtstexte
   selbst gibt es auf Deutsch und Englisch.
 - Texte der Warteliste: `nextrecap/sprachen.js`
+- `/nextrecap/join/?code=XXXXXXXX`: Einladung aus der App, Texte in `nextrecap/join/texte.js`.
+  `.well-known/apple-app-site-association` lässt den Link direkt die iPhone-App öffnen,
+  `.nojekyll` sorgt dafür, dass GitHub diesen Ordner ausliefert. Beide nicht löschen.
 
 Nicht umbenennen: Die NextRound-App und die Stores verlinken fest auf
 `/datenschutz.html`, `/agb.html`, `/nutzungsbedingungen.html`, `/datenloeschung.html`,

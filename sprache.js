@@ -155,7 +155,7 @@
     gewaehlt = true;
     if (de && (neu === 'de') !== (festeSprache === 'de')) { location.href = (neu === 'de' ? de : en) + '?lang=' + neu; return; }
     setze(neu);
-    try { history.replaceState(null, '', '?lang=' + neu + location.hash); } catch (e) { /* egal */ }
+    try { var q = new URLSearchParams(location.search); q.set('lang', neu); history.replaceState(null, '', '?' + q + location.hash); } catch (e) { /* egal */ }
   }
 
   // eigeneTexte: Texte einer einzelnen Seite, nach: laeuft nach jedem Wechsel

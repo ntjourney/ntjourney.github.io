@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="de" data-eigen>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fe7950">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Du bist eingeladen! – NextRecap</title>
+  <meta name="description" content="Komm mit auf den Trip und erlebt danach alles nochmal zusammen.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NextRecap">
+  <meta property="og:title" content="Du bist eingeladen! 🎉">
+  <meta property="og:description" content="Komm mit auf den Trip und erlebt danach alles nochmal zusammen.">
+  <meta property="og:image" content="https://ntjourney.de/nextrecap/join/vorschau.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/nextrecap/icon.png">
+  <link rel="apple-touch-icon" href="/nextrecap/icon.png">
+  <link rel="preload" href="/nextrecap/n.bin" as="fetch" crossorigin>
+  <link rel="stylesheet" href="/rahmen.css?v=1">
+  <style>
+    /* Saira, nur die Buchstaben von „NextRecap“ */
+    @font-face { font-family: "NextRecap"; src: url("/nextrecap/name.woff2") format("woff2"); font-weight: 900; font-style: italic; font-display: block; }
+
+    :root { --schwarz: #0d090b; }
+
+    * { box-sizing: border-box; }
+
+    html {
+      height: 100%;
+      background: #c4146c linear-gradient(160deg, #fe7c50 0%, #fd5f50 32%, #f7246f 66%, #c4146c 100%) no-repeat;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100%;
+      margin: 0;
+      color: #fff;
+      font: 400 17px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    h1, h2, p { margin: 0; padding: 0; }
+    a { color: inherit; text-underline-offset: 3px; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+    .unsichtbar {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    #szene {
+      position: fixed;
+      z-index: -1;
+      top: 0;
+      left: 0;
+      display: block;
+      width: 100%;
+      height: 100vh;
+      height: 100lvh;
+      opacity: 0;
+      transition: opacity .7s ease;
+    }
+
+    .an #szene { opacity: 1; }
+
+    /* Handy: Safari faerbt Statusleiste und Werkzeugleiste nach den festen Streifen
+       am Rand. Der Verlauf laeuft weich in genau diese Farben aus. */
+    .rand, .blende { display: none; }
+    @media (pointer: coarse) {
+      .rand, .blende { display: block; position: fixed; left: 0; width: 100%; pointer-events: none; }
+      .rand { z-index: 1; height: 5px; }
+      .blende { z-index: -1; height: 120px; }
+      .blende.oben { height: 56px; }
+      .rand.oben, .blende.oben { top: 0; }
+      .rand.unten-rand, .blende.unten-rand { bottom: 0; }
+      .rand.oben { background-color: #ec795a; }
+      .rand.unten-rand { background-color: #b32c6b; }
+      .blende.oben { background: linear-gradient(#ec795a, rgba(236, 121, 90, 0)); }
+      .blende.unten-rand { background: linear-gradient(rgba(179, 44, 107, 0), #b32c6b); }
+    }
+
+
+    .seite {
+      display: flex;
+      min-height: 100vh;
+      min-height: 100svh;
+      flex-direction: column;
+      align-items: center;
+      padding: env(safe-area-inset-top) 22px 0;
+    }
+
+    /* Luft: ein Teil ueber dem N, der Rest unter dem Feld */
+    .seite > .fuss { width: calc(100% + 44px); margin: 0 -22px; }
+
+    .seite::before { content: ""; flex: 1 0 0; min-height: 84px; }
+
+    /* Platz fuer das 3D-N, so hoch wie das N selbst, mit dem Finger drehbar */
+    .platz {
+      position: relative;
+      flex: 1000 1 0;
+      width: 100%;
+      max-width: 540px;
+      min-height: 190px;
+      max-height: min(69vw, 410px, 46vh);
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .platz:active { cursor: grabbing; }
+
+    .platz img {
+      position: absolute;
+      inset: 0;
+      width: min(100%, 560px);
+      height: 100%;
+      margin: auto;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+
+    .platz { max-height: min(56vw, 330px, 36vh); min-height: 130px; }
+
+    main { flex: 1.15 0 auto; width: 100%; max-width: 400px; padding: 4px 0 18px; text-align: center; }
+    h1 { font-size: 32px; font-weight: 800; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+    .satz { margin: 8px 0 20px; font-size: 17px; font-weight: 500; text-wrap: balance; }
+
+    /* Der Code sieht aus wie in der App, ein Tippen kopiert ihn */
+    .code { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; width: 100%; padding: 0; border: 0; border-radius: 12px; background: none; }
+    .code span { display: grid; place-items: center; height: 54px; border-radius: 12px; background: #fff; color: var(--schwarz); font-size: 24px; font-weight: 800; }
+    .code:active { transform: scale(.98); }
+    .kopiert { min-height: 24px; margin: 6px 0; font-size: 14px; font-weight: 600; }
+
+    .los { display: grid; place-items: center; min-height: 58px; border-radius: 29px; background: var(--schwarz); color: #fff; font-size: 18px; font-weight: 700; text-decoration: none; transition: transform .12s ease; }
+    .los:active { transform: scale(.97); }
+    .noch { margin-top: 14px; font-size: 14px; text-wrap: balance; }
+    .noch a { font-weight: 700; }
+  </style>
+</head>
+
+<body>
+  <canvas id="szene" aria-hidden="true"></canvas>
+  <div class="blende oben" aria-hidden="true"></div><div class="blende unten-rand" aria-hidden="true"></div>
+  <div class="rand oben" aria-hidden="true"></div><div class="rand unten-rand" aria-hidden="true"></div>
+
+  <header class="kopf frei"><a class="heim" data-weiter="/" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-t="apps">Alle Apps</span></a></header>
+
+  <div class="seite">
+    <div class="platz" id="platz" aria-hidden="true"></div>
+
+    <main>
+      <h1 data-t="titel">Du bist eingeladen!</h1>
+      <p class="satz" id="satz"></p>
+      <div id="einladung" hidden>
+        <button class="code" id="code" type="button" translate="no"></button>
+        <p class="kopiert" id="kopiert" role="status"></p>
+        <a class="los" id="los" href="#" data-t="oeffnen">In der App öffnen</a>
+      </div>
+      <p class="noch"><span data-t="noch">Noch keine App? NextRecap gibt es noch nicht im App Store.</span> <a data-weiter="/nextrecap/" href="/nextrecap/" data-t="liste">Auf die Warteliste</a></p>
+    </main>
+
+    <footer class="fuss">
+      <div>
+        <label class="sprache">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg>
+          <span class="sprache-name" aria-hidden="true">Deutsch</span>
+          <select data-label="wahl" aria-label="Sprache"></select>
+        </label>
+        <div>© <span class="jahr">2026</span> NextRound GbR</div>
+      </div>
+      <a data-weiter="/legal.html#nextrecap" href="/legal.html#nextrecap">Legal Information</a>
+    </footer>
+  </div>
+
+
+  <script src="/sprache.js?v=2"></script>
+  <script src="/nextrecap/join/texte.js?v=1"></script>
+  <script>
+    (function () {
+      var TEXTE = window.EinladungTexte;
+      var $ = function (id) { return document.getElementById(id); };
+      var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Nur ein Code mit genau acht Buchstaben oder Ziffern zaehlt
+      var roh = new URLSearchParams(location.search).get('code') || '';
+      var code = roh.replace(/[^a-z0-9]/gi, '').toUpperCase();
+      if (code.length !== 8) code = '';
+      if (code) {
+        code.split('').forEach(function (z) { var k = document.createElement('span'); k.textContent = z; $('code').appendChild(k); });
+        $('los').href = 'nextrecap://join?code=' + code;
+        $('einladung').hidden = false;
+      }
+
+      var t = TEXTE.de;
+      NTSprache.start(TEXTE, function (neu) {
+        t = TEXTE[neu];
+        document.title = t.titel + ' – NextRecap';
+        $('satz').textContent = code ? t.satz : t.kaputt;
+        $('code').setAttribute('aria-label', t.kopieren + ': ' + code.split('').join(' '));
+        $('kopiert').textContent = '';
+      });
+
+      var uhr;
+      $('code').addEventListener('click', function () {
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(code).then(function () {
+          $('kopiert').textContent = t.kopiert;
+          clearTimeout(uhr);
+          uhr = setTimeout(function () { $('kopiert').textContent = ''; }, 2500);
+        }, function () { /* der Code steht ja da */ });
+      });
+
+      function ersatzbild() {
+        if ($('platz').firstChild) return;
+        var bild = new Image();
+        bild.src = '/nextrecap/n.webp'; bild.alt = '';
+        $('platz').appendChild(bild);
+      }
+      var skript = document.createElement('script');
+      skript.src = '/nextrecap/szene.js?v=3'; skript.async = true;
+      skript.onload = function () {
+        try {
+          window.NextRecapSzene($('szene'), $('platz'), '/nextrecap/n.bin', { ruhig: ruhig, fehler: ersatzbild });
+          document.body.classList.add('an');
+        } catch (e) { ersatzbild(); }
+      };
+      skript.onerror = ersatzbild;
+      document.head.appendChild(skript);
+    })();
+  </script>
+</body>
+</html>
