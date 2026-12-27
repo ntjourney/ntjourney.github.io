@@ -38,7 +38,8 @@
           <ul>
             <li>Deine Fotos und Videos sehen nur die Leute, die im selben Trip sind, und erst wenn der Trip geöffnet ist.</li>
             <li>Sie liegen in einem privaten Speicher in der EU (Irland).</li>
-            <li>Wir verkaufen keine Daten, zeigen keine Werbung und nutzen keine Analyse- oder Werbedienste.</li>
+            <li>Wir verkaufen keine Daten, zeigen keine Werbung und nutzen keine Werbedienste.</li>
+            <li>Am Anfang zählen wir nur, wie viele Leute bis zu welcher Seite kommen, ohne zu speichern, wer es war.</li>
             <li>Die App fragt deinen Standort nicht ab und liest keine Kontakte.</li>
           </ul>
 
@@ -111,15 +112,23 @@
           <p>Konten, Datenbank und Dateien liegen bei Supabase, das die Daten in unserem Auftrag verarbeitet. Dabei fallen auch technische Protokolle an, zum Beispiel IP-Adresse, Zeitpunkt und Art der Anfrage. Wir brauchen sie für Betrieb, Fehlersuche und Schutz vor Missbrauch (Art. 6 Abs. 1 lit. f DSGVO).</p>
           <p>Die Übertragung ist verschlüsselt. Zugriffsregeln auf dem Server sorgen dafür, dass nur Mitglieder eines Trips dessen Inhalte abrufen können.</p>
 
+          <h3>Zählung am Anfang der App</h3>
+          <p>Damit wir merken, an welcher Stelle Leute beim ersten Start aussteigen, zählt unser Server, wie oft jede Seite der Einführung erreicht wurde. Gespeichert wird nur eine Zahl pro Seite und Tag, ohne Name, Konto oder Kennung. Wir können daraus nicht erkennen, wer es war. Dein Handy merkt sich, welche Seiten schon gezählt sind, damit jede nur einmal zählt. Beim Senden fallen wie bei jeder Anfrage die oben genannten technischen Protokolle an. Rechtsgrundlage ist unser Interesse, den Einstieg in die App zu verbessern (Art. 6 Abs. 1 lit. f DSGVO).</p>
+
           <h2>14. Bezahlen</h2>
-          <p>In der App kann man zurzeit nichts kaufen. Preise in der Testversion sind Beispiele. Bevor es echte Käufe gibt, ergänzen wir diese Erklärung.</p>
+          <p>Zeigt deine Version der App nur Beispielpreise, kannst du darin nichts kaufen. In Versionen mit echten Käufen gilt:</p>
+          <p>Du bezahlst über Apple. Deine Zahlungsdaten, zum Beispiel die Kartennummer, bekommen wir nicht. Apple verarbeitet den Kauf in eigener Verantwortung.</p>
+          <p>Damit wir Preise anzeigen, Käufe prüfen und deinem Konto zuordnen können, nutzen wir RevenueCat (RevenueCat, Inc., USA), das die Daten in unserem Auftrag verarbeitet. RevenueCat wird schon verbunden, wenn dir die Preise gezeigt werden, zuerst mit einer zufälligen Kennung und beim Kaufen mit deiner Konto-Kennung. Verarbeitet werden außerdem Kaufdaten und Apple-Beleg, technische Angaben wie Gerätetyp und Betriebssystem, die IP-Adresse, das Land und der Zeitpunkt der letzten Nutzung. Deinen Namen, deine E-Mail-Adresse und deine Aufnahmen geben wir nicht an RevenueCat (<a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">Datenschutzhinweise von RevenueCat</a>).</p>
+          <p>Wir selbst speichern die Transaktionsnummer von Apple, das Produkt, dein Konto, den Zeitpunkt, für welchen Trip der Kauf benutzt wurde und ob er erstattet wurde. Kaufst du mehr Fotos und Videos für einen laufenden Trip, speichern wir das auch beim Trip. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, für gesetzliche Aufbewahrungspflichten Art. 6 Abs. 1 lit. c DSGVO.</p>
+          <p>Die Seite mit den Preisen gibt es in zwei Gestaltungen. Dein Handy wählt zufällig eine aus und teilt RevenueCat mit, welche es war. So sehen wir, welche besser ankommt. Die Preise sind in beiden gleich. Rechtsgrundlage ist unser Interesse, die App zu verbessern (Art. 6 Abs. 1 lit. f DSGVO).</p>
 
           <h2>15. Empfänger und Drittländer</h2>
           <ul>
             <li><strong>Supabase Pte. Ltd.</strong> (Singapur): Konten, Datenbank und Dateien, gespeichert in Irland. Soweit von außerhalb der EU darauf zugegriffen wird, gelten die EU-Standardvertragsklauseln (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">Datenschutzhinweise von Supabase</a>).</li>
             <li><strong>Google Ireland Limited:</strong> Versand der Anmeldecodes und Anmeldung mit Google</li>
-            <li><strong>Apple Distribution International Ltd.</strong> (Irland): Anmeldung mit Apple, Mitteilungen und Verteilung der App</li>
+            <li><strong>Apple Distribution International Ltd.</strong> (Irland): Anmeldung mit Apple, Mitteilungen, Käufe und Verteilung der App</li>
             <li><strong>650 Industries, Inc. (Expo)</strong> (USA): Versand von Mitteilungen</li>
+            <li><strong>RevenueCat, Inc.</strong> (USA): Preise anzeigen und Käufe prüfen, abgesichert durch EU-Standardvertragsklauseln</li>
             <li><strong>GitHub, Inc.</strong> (USA): Website</li>
             <li><strong>Base44/Wix</strong> (USA) und <strong>Brevo GmbH</strong> (Deutschland): nur für die Warteliste</li>
             <li>Die anderen Mitglieder deiner Trips, wie oben beschrieben</li>
@@ -139,6 +148,8 @@
             <li>Geheime Aufgaben: bis der Trip gelöscht wird. Wird dein Konto gelöscht, verschwindet dein Name aus den Abstimmungen der anderen.</li>
             <li>Meldungen: solange wir sie für die Prüfung oder als Nachweis brauchen. Wird dein Konto gelöscht, entfernen wir die Verknüpfung mit deinem Konto, die Meldung selbst bleibt.</li>
             <li>Blockierungen: bis du sie aufhebst oder eines der beiden Konten gelöscht wird</li>
+            <li>Käufe: solange wir sie für deinen Trip, gegen doppelte Einlösung und wegen gesetzlicher Pflichten brauchen. Wird dein Konto gelöscht, entfernen wir bei uns die Verknüpfung mit deinem Konto. Bei RevenueCat bleiben die Kaufdaten unter der alten Konto-Kennung. Möchtest du, dass wir sie auch dort löschen, schreib uns.</li>
+            <li>Zählung am Anfang der App: nur Zahlen ohne Personenbezug, deshalb ohne feste Frist</li>
             <li>Warteliste: bis zum Ende der Startphase oder bis zu deinem Widerruf</li>
             <li>Sicherungskopien und technische Protokolle: nur für kurze Zeit, danach werden sie automatisch überschrieben</li>
           </ul>
